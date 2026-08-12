@@ -3,7 +3,7 @@ import { MetadataRoute } from 'next'
 const baseUrl = 'https://nokiantanssiasema.fi'
 
 // Päivitä tämä kun sivun sisältö todella muuttuu merkittävästi
-const lastModified = new Date('2026-07-03')
+const lastModified = new Date('2026-07-30')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -12,6 +12,7 @@ type AutumnClass = {
 
 const Schedule = () => {
   const autumnDays = Object.keys(scheduleData.autumnClassesByDay);
+  const weekDays = autumnDays.filter((day) => day !== 'K-pop');
 
   const [viewMode, setViewMode] = useState<'all' | 'single'>('single');
   const [selectedDay, setSelectedDay] = useState(autumnDays[0] ?? '');
@@ -89,7 +90,7 @@ const Schedule = () => {
             <p className="paragraph_large">{scheduleData.autumnSeasonLabel}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {autumnDays.map((day) => (
+            {weekDays.map((day) => (
               <div key={day} className="bg-neutral-primary rounded-xl p-6 shadow-lg">
                 <div className="text-center mb-6">
                   <h3 className="heading_h5 text_white mb-2 bg-sage/10 py-2 px-4 rounded-lg">{day.toUpperCase()}</h3>
@@ -130,7 +131,9 @@ const Schedule = () => {
             className="mb-6 sm:mb-8"
           >
             <div className="text-center mb-6">
-              <p className="paragraph_large">{scheduleData.autumnSeasonLabel}</p>
+              <p className="paragraph_large">
+                {selectedDay === 'K-pop' ? scheduleData.kpopSeasonLabel : scheduleData.autumnSeasonLabel}
+              </p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-center gap-2">
               {autumnDays.map((day) => (
@@ -138,7 +141,13 @@ const Schedule = () => {
                   key={day}
                   onClick={() => setSelectedDay(day)}
                   className={`btn text-xs sm:text-sm lg:text-base py-2 sm:py-3 px-2 sm:px-4 ${
-                    selectedDay === day ? 'btn_accent_solid shadow-lg transform scale-105' : 'btn_secondary_outlined hover:bg-sage/20'
+                    day === 'K-pop'
+                      ? selectedDay === day
+                        ? 'bg-pink-500 text-white shadow-lg transform scale-105 border border-pink-500'
+                        : 'bg-pink-50 text-pink-600 border border-pink-300 hover:bg-pink-100'
+                      : selectedDay === day
+                        ? 'btn_accent_solid shadow-lg transform scale-105'
+                        : 'btn_secondary_outlined hover:bg-sage/20'
                   }`}
                 >
                   {day}
@@ -160,24 +169,28 @@ const Schedule = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="card transition-all duration-300 border-l-4 border-accent-primary"
+                className={`card transition-all duration-300 border-l-4 ${
+                  selectedDay === 'K-pop' ? 'border-pink-500' : 'border-accent-primary'
+                }`}
               >
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 items-start sm:items-center">
                   <div className="sm:col-span-1">
-                    <div className="heading_h5 text-sage">{selectedDay}</div>
-                    <div className="paragraph_small text-charcoal/60 mt-1">Lukujärjestys 2026-2027</div>
+                    <div className={`heading_h5 ${selectedDay === 'K-pop' ? 'text-pink-600' : 'text-sage'}`}>{selectedDay}</div>
+                    <div className="paragraph_small text-charcoal/60 mt-1">
+                      {selectedDay === 'K-pop' ? '12.9., 19.9., 26.9., 3.10. ja 10.10.' : 'Lukujärjestys 2026-2027'}
+                    </div>
                   </div>
                   <div className="sm:col-span-2">
                     <h3 className="heading_h5 text-charcoal mb-1">{classItem.class}</h3>
-                    <p className="paragraph_small text-accent-primary font-medium mb-1">Klo {classItem.time}</p>
+                    <p className={`paragraph_small font-medium mb-1 ${selectedDay === 'K-pop' ? 'text-pink-600' : 'text-accent-primary'}`}>Klo {classItem.time}</p>
                     <p className="paragraph_default text-charcoal/70">
                       Opettaja: <span className="font-medium">{classItem.instructor}</span>
                     </p>
                   </div>
                   <div className="sm:col-span-1 flex flex-row sm:flex-col items-start sm:items-end gap-2">
                     <div className="flex flex-row items-center gap-2 mt-2 sm:mt-0">
-                      <span className="px-2 py-1 rounded-md text-xs font-medium text-white bg-accent-primary">{classItem.time}</span>
-                      <a href="#register" className="btn btn_accent_solid btn_small">
+                      <span className={`px-2 py-1 rounded-md text-xs font-medium text-white ${selectedDay === 'K-pop' ? 'bg-pink-500' : 'bg-accent-primary'}`}>{classItem.time}</span>
+                      <a href="#register" className={`btn btn_small ${selectedDay === 'K-pop' ? 'bg-pink-500 hover:bg-pink-600 text-white' : 'btn_accent_solid'}`}>
                         Ilmoittaudu
                       </a>
                     </div>
@@ -186,6 +199,20 @@ const Schedule = () => {
               </motion.div>
             ))}
           </motion.div>
+
+          {selectedDay === 'K-pop' && (
+            <div className="mt-6 bg-pink-50 border border-pink-300 rounded-xl p-6">
+              <h4 className="heading_h5 text-pink-600 mb-3">Hinnat</h4>
+              <ul className="space-y-1">
+                {scheduleData.kpopPricing.map((item) => (
+                  <li key={item.label} className="paragraph_default text-charcoal/80 flex justify-between max-w-xs">
+                    <span>{item.label}</span>
+                    <span className="font-semibold">{item.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
         </div>
       )}
@@ -213,17 +240,28 @@ const Schedule = () => {
             <p className="text-charcoal/80 text-sm mb-3">
               Yhteistyössä Nokian Tanssiaseman ja Musiikkikoulu Josette Tuomiston kanssa. Musisoinnin ja tanssin iloa äideille ja vauvoille! Tunneilla on tanssia, lauluja, loruja sekä soittoa. Opettajina Tiia-Maria (tanssi) ja Josette Tuomisto (musiikki). Hinta 180€ (10 krt).
             </p>
-            <a href="#contact" className="text-pink-600 underline hover:text-pink-500 font-medium">
-              Ota yhteyttä {'->'}
+            <a href="#register" className="text-pink-600 underline hover:text-pink-500 font-medium">
+              Ilmoittaudu tästä {'->'}
             </a>
           </div>
 
           <div className="bg-purple-50 border-l-4 border-purple-500 p-6 rounded">
-            <div className="font-bold text-purple-700 mb-2">Teollisuusaseman Hyvinvointipäivä</div>
-            <div className="font-semibold text-charcoal mb-2">8.8.2026 klo 10-14</div>
-            <p className="text-charcoal/80 text-sm mb-3">
-              Hyvää oloa sekä mielelle että keholle. Päivässä yhdistyvät tanssi, musiikki ja kehonhuolto. Tanssi, laula, soita ja voi hyvin. Yhteistyössä Nokian Tanssiasema, Musiikkikoulu Josette Tuomisto ja Fysioterapia Salminen.
+            <div className="font-bold text-purple-700 mb-2">K-pop kurssi</div>
+            <div className="font-semibold text-charcoal mb-2">
+              5 kertaa: 12.9., 19.9., 26.9., 3.10. ja 10.10. Nokian Tanssiasemalla
+            </div>
+            <p className="text-charcoal/80 text-sm mb-1">
+              <span className="font-semibold">Tanssi:</span> klo 12.45-13.45 (8-11v) ja klo 13.45-14.45 (12-15v). Opettajana Marika Kohtamäki.
             </p>
+            <p className="text-charcoal/80 text-sm mb-3">
+              <span className="font-semibold">Laulu:</span> klo 11.45-12.30 (8-11v) ja klo 12.45-13.30 (12-15v). Musiikkikoulu Josette Tuomisto.
+            </p>
+            <p className="text-charcoal/80 text-sm mb-3">
+              Hinnat: vain tanssi 60€, vain laulu 40€, tanssi ja laulu 90€ (5 kertaa).
+            </p>
+            <a href="#register" className="text-purple-700 underline hover:text-purple-600 font-medium">
+              Ilmoittaudu K-pop-kurssille {'->'}
+            </a>
           </div>
 
           <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded">

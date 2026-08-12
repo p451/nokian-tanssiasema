@@ -202,6 +202,34 @@
         "class": "Breikki sparraustunti",
         "instructor": "Aaro"
       }
+    ],
+    "K-pop": [
+      {
+        "time": "12.45-13.45",
+        "class": "K-pop Tanssi (8-11v)",
+        "instructor": "Marika Kohtamäki"
+      },
+      {
+        "time": "13.45-14.45",
+        "class": "K-pop Tanssi (12-15v)",
+        "instructor": "Marika Kohtamäki"
+      },
+      {
+        "time": "11.45-12.30",
+        "class": "K-pop Laulu (8-11v)",
+        "instructor": "Musiikkikoulu Josette Tuomisto"
+      },
+      {
+        "time": "12.45-13.30",
+        "class": "K-pop Laulu (12-15v)",
+        "instructor": "Musiikkikoulu Josette Tuomisto"
+      }
     ]
-  }
+  },
+  "kpopSeasonLabel": "K-pop kurssi (5 kertaa) Tanssi ja Laulu — 12.9., 19.9., 26.9., 3.10. ja 10.10. Nokian Tanssiasemalla",
+  "kpopPricing": [
+    { "label": "Vain tanssi 5 kertaa", "price": "60€" },
+    { "label": "Vain laulu 5 kertaa", "price": "40€" },
+    { "label": "Tanssi ja laulu", "price": "90€" }
+  ]
 }

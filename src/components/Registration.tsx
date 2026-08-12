@@ -581,48 +581,62 @@ const Registration = () => {
                               {expandedGroups.autumnClasses && (
                                 <div className="px-4 pb-4 space-y-4 border-t border-gray-100">
                                   <div className="text-sm text-charcoal/70 font-medium">{scheduleData.autumnSeasonLabel}</div>
-                                  {Object.entries(scheduleData.autumnClassesByDay).map(([day, dayClasses]) => (
-                                    <div key={day} className="border border-gray-200 rounded-lg p-4 bg-white">
-                                      <div className="flex items-center justify-between mb-3">
-                                        <h4 className="heading_h5 text-charcoal">{day}</h4>
-                                      </div>
-                                      <div className="grid grid-cols-1 gap-3">
-                                        {dayClasses.map((classItem, index) => {
-                                          const classValue = createClassValue('syksyntunnit', day, classItem);
-                                          const classLabel = `${day} | ${classItem.time} | ${classItem.class}`;
-                                          const classDescription = `Opettaja: ${classItem.instructor}`;
+                                  {Object.entries(scheduleData.autumnClassesByDay).map(([day, dayClasses]) => {
+                                    const isKpop = day === 'K-pop';
 
-                                          return (
-                                            <label
-                                              key={`${classValue}-${index}`}
-                                              className={`relative flex flex-col p-3 border-2 rounded-lg cursor-pointer transition-all duration-200 ${
-                                                selectedValues.includes(classValue)
-                                                  ? 'border-accent-primary bg-accent-primary/5'
-                                                  : 'border-gray-200 hover:border-accent-primary/50'
-                                              }`}
-                                            >
-                                              <div className="flex items-center mb-2">
-                                                <input
-                                                  type="checkbox"
-                                                  checked={selectedValues.includes(classValue)}
-                                                  onChange={(e) => {
-                                                    if (e.target.checked) {
-                                                      field.onChange([...selectedValues, classValue]);
-                                                    } else {
-                                                      field.onChange(selectedValues.filter((v: string) => v !== classValue));
-                                                    }
-                                                  }}
-                                                  className="w-4 h-4 bg-gray-100 border-gray-300 rounded focus:ring-2 text-accent-primary focus:ring-accent-primary"
-                                                />
-                                                <span className="ml-2 font-medium text-sm text-charcoal">{classLabel}</span>
-                                              </div>
-                                              <p className="paragraph_small text-charcoal/70">{classDescription}</p>
-                                            </label>
-                                          );
-                                        })}
+                                    return (
+                                      <div
+                                        key={day}
+                                        className={`border rounded-lg p-4 ${isKpop ? 'border-pink-300 bg-pink-50' : 'border-gray-200 bg-white'}`}
+                                      >
+                                        <div className="flex items-center justify-between mb-3">
+                                          <h4 className={`heading_h5 ${isKpop ? 'text-pink-600' : 'text-charcoal'}`}>{day}</h4>
+                                        </div>
+                                        <div className="grid grid-cols-1 gap-3">
+                                          {dayClasses.map((classItem, index) => {
+                                            const classValue = createClassValue('syksyntunnit', day, classItem);
+                                            const classLabel = `${day} | ${classItem.time} | ${classItem.class}`;
+                                            const classDescription = `Opettaja: ${classItem.instructor}`;
+                                            const isSelected = selectedValues.includes(classValue);
+
+                                            return (
+                                              <label
+                                                key={`${classValue}-${index}`}
+                                                className={`relative flex flex-col p-3 border-2 rounded-lg cursor-pointer transition-all duration-200 ${
+                                                  isKpop
+                                                    ? isSelected
+                                                      ? 'border-pink-500 bg-pink-100'
+                                                      : 'border-pink-200 bg-white hover:border-pink-400'
+                                                    : isSelected
+                                                      ? 'border-accent-primary bg-accent-primary/5'
+                                                      : 'border-gray-200 hover:border-accent-primary/50'
+                                                }`}
+                                              >
+                                                <div className="flex items-center mb-2">
+                                                  <input
+                                                    type="checkbox"
+                                                    checked={isSelected}
+                                                    onChange={(e) => {
+                                                      if (e.target.checked) {
+                                                        field.onChange([...selectedValues, classValue]);
+                                                      } else {
+                                                        field.onChange(selectedValues.filter((v: string) => v !== classValue));
+                                                      }
+                                                    }}
+                                                    className={`w-4 h-4 bg-gray-100 border-gray-300 rounded focus:ring-2 ${
+                                                      isKpop ? 'text-pink-500 focus:ring-pink-500' : 'text-accent-primary focus:ring-accent-primary'
+                                                    }`}
+                                                  />
+                                                  <span className="ml-2 font-medium text-sm text-charcoal">{classLabel}</span>
+                                                </div>
+                                                <p className="paragraph_small text-charcoal/70">{classDescription}</p>
+                                              </label>
+                                            );
+                                          })}
+                                        </div>
                                       </div>
-                                    </div>
-                                  ))}
+                                    );
+                                  })}
                                 </div>
                               )}
                             </div>

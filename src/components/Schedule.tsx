@@ -238,7 +238,7 @@ const Schedule = () => {
             <div className="font-bold text-pink-600 mb-2">Tanssimuskari</div>
             <div className="font-semibold text-charcoal mb-2">Tanssimuskari Soivat Askeleet</div>
             <p className="text-charcoal/80 text-sm mb-3">
-              Yhteistyössä Nokian Tanssiaseman ja Musiikkikoulu Josette Tuomiston kanssa. Musisoinnin ja tanssin iloa äideille ja vauvoille! Tunneilla on tanssia, lauluja, loruja sekä soittoa. Opettajina Tiia-Maria (tanssi) ja Josette Tuomisto (musiikki). Hinta 180€ (10 krt).
+              Yhteistyössä Nokian Tanssiaseman ja Musiikkikoulu Josette Tuomiston kanssa. Musisoinnin ja tanssin iloa äideille ja vauvoille! Tunneilla on tanssia, lauluja, loruja sekä soittoa. Opettajina Tiia-Maria (tanssi) ja Josette Tuomisto (musiikki). Hinta 180€ (10 krt). Keskiviikkoisin 2.9.-11.11.26.
             </p>
             <a href="#register" className="text-pink-600 underline hover:text-pink-500 font-medium">
               Ilmoittaudu tästä {'->'}

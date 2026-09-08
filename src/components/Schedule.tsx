@@ -234,17 +234,6 @@ const Schedule = () => {
             </a>
           </div>
 
-          <div className="bg-pink-50 border-l-4 border-pink-500 p-6 rounded">
-            <div className="font-bold text-pink-600 mb-2">Tanssimuskari</div>
-            <div className="font-semibold text-charcoal mb-2">Tanssimuskari Soivat Askeleet</div>
-            <p className="text-charcoal/80 text-sm mb-3">
-              Yhteistyössä Nokian Tanssiaseman ja Musiikkikoulu Josette Tuomiston kanssa. Musisoinnin ja tanssin iloa äideille ja vauvoille! Tunneilla on tanssia, lauluja, loruja sekä soittoa. Opettajina Tiia-Maria (tanssi) ja Josette Tuomisto (musiikki). Hinta 180€ (10 krt). Keskiviikkoisin 2.9.-11.11.26.
-            </p>
-            <a href="#register" className="text-pink-600 underline hover:text-pink-500 font-medium">
-              Ilmoittaudu tästä {'->'}
-            </a>
-          </div>
-
           <div className="bg-purple-50 border-l-4 border-purple-500 p-6 rounded">
             <div className="font-bold text-purple-700 mb-2">K-pop kurssi</div>
             <div className="font-semibold text-charcoal mb-2">
@@ -262,12 +251,6 @@ const Schedule = () => {
             <a href="#register" className="text-purple-700 underline hover:text-purple-600 font-medium">
               Ilmoittaudu K-pop-kurssille {'->'}
             </a>
-          </div>
-
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
-            <div className="font-bold text-blue-700 mb-2">Harrastustori</div>
-            <div className="font-semibold text-charcoal mb-2">Lauantaina 15.8. klo 11.00-15.00, AGCO Power Arena</div>
-            <p className="text-charcoal/80 text-sm mb-3">Olemme mukana Harrastustorilla, tervetuloa tutustumaan!</p>
           </div>
 
           <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded">

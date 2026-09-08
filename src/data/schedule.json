@@ -8,24 +8,9 @@
         "instructor": "Katja"
       },
       {
-        "time": "16.30-17.30",
-        "class": "Show (6-8v) - uudet alkeet",
-        "instructor": "Kaisla"
-      },
-      {
         "time": "17.30-18.30",
         "class": "Baletti 3 (9-12v)",
         "instructor": "Katja"
-      },
-      {
-        "time": "17.30-18.00",
-        "class": "Temppu & Tanssi (3-5v)",
-        "instructor": "Kaisla"
-      },
-      {
-        "time": "18.00-19.00",
-        "class": "Show (8-12v) - uudet alkeet",
-        "instructor": "Kaisla"
       },
       {
         "time": "18.30-19.30",
@@ -71,16 +56,6 @@
       }
     ],
     "Keskiviikko": [
-      {
-        "time": "12.15-13.00",
-        "class": "Tanssimuskari vauvat alle 1v (10 kertaa 2.9.-11.11.)",
-        "instructor": "Tiia-Maria ja Josette"
-      },
-      {
-        "time": "13.00-13.45",
-        "class": "Tanssimuskari vauvat 1-2v (10 kertaa 2.9.-11.11.)",
-        "instructor": "Tiia-Maria ja Josette"
-      },
       {
         "time": "16.45-17.45",
         "class": "Baletti 5 (12-14v)",

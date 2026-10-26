@@ -391,7 +391,8 @@ const Registration = () => {
                     {errors.email && (
                       <p className="text-red-500 paragraph_small mt-1">{errors.email.message}</p>
                     )}
-                    <p className="text-sm text-charcoal/60 mt-2 italic">
+                    <p className="text-sm text-red-500 font-medium mt-2 italic flex items-center gap-1">
+                      <span aria-hidden="true">⚠️</span>
                       Huoltajan jos oppilas alaikäinen
                     </p>
                   </div>

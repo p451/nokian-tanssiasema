@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     // Kuvalaadun optimointi
     minimumCacheTTL: 31536000, // 1 vuosi
+    // Netlify production image endpoint returns 400 for local image requests.
+    unoptimized: true,
     // Lisää domains jos käytät ulkoisia kuvia
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",

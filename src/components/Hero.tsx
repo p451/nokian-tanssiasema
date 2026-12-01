@@ -16,6 +16,7 @@ const Hero = () => {
           width={64}
           height={64}
           priority
+          unoptimized
           className="h-10 w-10 md:h-16 md:w-16 max-w-[40vw] drop-shadow-lg opacity-90"
         />
       </div>
@@ -29,6 +30,7 @@ const Hero = () => {
           alt="Nokian Tanssiasema Hero"
           fill
           priority
+          unoptimized
           quality={85}
           className="object-cover"
           sizes="100vw"

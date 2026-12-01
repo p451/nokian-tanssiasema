@@ -13,16 +13,25 @@ const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     ignores: [
-      'node_modules/**',
-      '.next/**',
-      '.vercel/**',
-      'public/**',
-      '*.config.js',
-      '*.config.ts',
+      '**/node_modules/**',
+      '**/.next/**',
+      '**/.vercel/**',
+      '**/coverage/**',
+      '**/public/**',
+      '**/*.config.js',
+      '**/*.config.ts',
     ],
+  },
+  {
     rules: {
       '@next/next/no-page-custom-font': 'off', // Poistetaan font-varoitus
     }
+  },
+  {
+    files: ['optimize-images.js'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+    },
   }
 ];
 

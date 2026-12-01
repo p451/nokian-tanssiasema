@@ -13,10 +13,10 @@ const Hero = () => {
         <Image
           src="/images/optimized/logo.avif"
           alt="Nokian Tanssiasema"
-          width={200}
-          height={40}
+          width={64}
+          height={64}
           priority
-          className="h-10 w-auto md:h-16 max-w-[40vw] md:max-w-[200px] drop-shadow-lg opacity-90"
+          className="h-10 w-10 md:h-16 md:w-16 max-w-[40vw] drop-shadow-lg opacity-90"
         />
       </div>
 

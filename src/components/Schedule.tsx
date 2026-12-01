@@ -167,12 +167,9 @@ const Schedule = () => {
             className="grid gap-4 md:gap-6"
           >
             {(autumnClassesByDay[selectedDay as keyof typeof autumnClassesByDay] as AutumnClass[] | undefined)?.map((classItem, index) => (
-              <motion.div
+              <div
                 key={`${selectedDay}-${classItem.time}-${classItem.class}-${index}`}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="card transition-all duration-300 border-l-4 border-accent-primary"
+                className="card border-l-4 border-accent-primary"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 items-start sm:items-center">
                   <div className="sm:col-span-1">
@@ -195,7 +192,7 @@ const Schedule = () => {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </motion.div>
         </div>

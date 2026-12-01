@@ -71,9 +71,9 @@ const Navigation = () => {
               <Image
                 src="/images/optimized/logo.webp"
                 alt="Nokian Tanssiasema"
-                width={160}
+                width={32}
                 height={32}
-                className="h-8 w-auto"
+                className="h-8 w-8"
               />
             </Link>
 

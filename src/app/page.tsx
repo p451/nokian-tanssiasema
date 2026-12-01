@@ -151,7 +151,7 @@ Vahva tanssiperinne jatkuu nyt jo kolmannessa polvessa, kun myös Katjan tytär,
 
       <DeferredSection id="lajiesittely" name="classOffering" minHeight={1070} />
       <DeferredSection id="schedule" name="schedule" minHeight={3100} />
-      <DeferredSection id="gallery" name="gallery" minHeight={680} />
+      <DeferredSection id="gallery" name="gallery" minHeight={900} />
       <DeferredSection id="register" name="registration" minHeight={1180} />
       <DeferredSection id="teachers" name="teachers" minHeight={2350} />
       <DeferredSection id="contact" name="contact" minHeight={1680} />

@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
@@ -154,8 +153,8 @@ export default function ClassOffering() {
   className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
   style={{ objectFit: 'cover' }}
   sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-  priority={danceClass.id <= 3} // Prioriteetti ensimmäisille kolmelle
-  loading={danceClass.id <= 3 ? 'eager' : 'lazy'}
+  priority={danceClass.id === 1}
+  loading={danceClass.id === 1 ? 'eager' : 'lazy'}
 />
 										<div className="absolute inset-0 bg-gradient-to-t from-neutral-inverse/40 via-neutral-inverse/20 to-transparent" />
 										<div className="absolute bottom-4 left-4">

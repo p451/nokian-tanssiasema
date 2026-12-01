@@ -86,7 +86,7 @@ html {
   }
 
   .deferred-section--gallery {
-    min-height: 650px !important;
+    min-height: 800px !important;
   }
 
   .deferred-section--registration {
@@ -135,13 +135,6 @@ html {
     color: #9B9590;
   }
   
-  /* DEBUG: Test class to verify Montserrat Alternates is loading */
-  .test-montserrat {
-    font-family: 'Montserrat Alternates', sans-serif !important;
-    font-weight: 300 !important;
-    font-size: 2rem !important;
-    color: #8B8680 !important;
-  }
 }
 
 @layer components {
@@ -307,18 +300,6 @@ html {
     color: #4A453F !important;
     letter-spacing: 0.01em !important;
     margin: 0 !important;
-  }
-
-  .heading_display {
-    font-family: var(--font-heading) !important;
-    font-size: clamp(3rem, 10vw, 8rem) !important;
-    font-weight: var(--font-light) !important;
-    line-height: 0.9 !important;
-    color: var(--color-white) !important;
-    letter-spacing: -0.03em !important;
-    text-align: center !important;
-    margin: 0 !important;
-    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8) !important;
   }
 
   /* Brand Paragraph Typography - Using CSS custom properties */
@@ -710,20 +691,6 @@ html {
 
 /* Standardoidut komponenttiluokat - moved to @layer components above */
 
-.text-body {
-  font-family: var(--font-body);
-  font-weight: var(--font-normal);
-  color: var(--color-charcoal);
-  line-height: 1.5;
-}
-
-.text-muted {
-  font-family: var(--font-body);
-  font-weight: var(--font-normal);
-  color: rgba(74, 69, 63, 0.7);
-  line-height: 1.5;
-}
-
 /* Typography utility classes */
 .text-xs { font-size: var(--text-xs); }
 .text-sm { font-size: var(--text-sm); }
@@ -750,72 +717,6 @@ html {
 .font-extrabold { font-weight: var(--font-extrabold); }
 .font-black { font-weight: var(--font-black); }
 
-/* Hero versions for white text with shadows */
-.heading_huge_hero {
-  font-family: var(--font-heading) !important;
-  font-size: clamp(3rem, 10vw, 8rem) !important;
-  font-weight: var(--font-extrabold) !important;
-  line-height: 0.9 !important;
-  color: var(--color-white) !important;
-  letter-spacing: -0.03em !important;
-  text-align: center !important;
-  margin: 0 !important;
-  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8) !important;
-}
-
-.heading_h1_hero {
-  font-family: var(--font-heading) !important;
-  font-size: clamp(2.5rem, 8vw, 6rem) !important;
-  font-weight: var(--font-bold) !important;
-  line-height: 1.1 !important;
-  color: var(--color-white) !important;
-  letter-spacing: -0.02em !important;
-  text-align: center !important;
-  margin: 0 !important;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7) !important;
-}
-
-.heading_display {
-  font-family: var(--font-heading) !important;
-  font-size: clamp(3rem, 10vw, 8rem) !important;
-  font-weight: var(--font-extrabold) !important;
-  line-height: 0.9 !important;
-  color: var(--color-white) !important;
-  letter-spacing: -0.03em !important;
-  text-align: center !important;
-  margin: 0 !important;
-  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8) !important;
-}
-
-/* Hero text styles */
-.hero-subtitle {
-  color: var(--color-white) !important;
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6) !important;
-  font-size: var(--text-lg) !important;
-  font-weight: var(--font-normal) !important;
-  text-align: center !important;
-  margin: 0 !important;
-}
-
-.hero-button {
-  background-color: var(--color-accent) !important;
-  color: var(--color-white) !important;
-  border: 2px solid var(--color-white) !important;
-  padding: 0.875rem 2rem !important;
-  font-weight: var(--font-semibold) !important;
-  text-shadow: none !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
-  transition: all 0.3s ease !important;
-}
-
-.hero-button:hover {
-  background-color: var(--color-white) !important;
-  color: var(--color-accent) !important;
-  border-color: var(--color-accent) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
-}
-
 /* Custom Swiper styles */
 .swiper-button-prev,
 .swiper-button-next {
@@ -824,145 +725,6 @@ html {
 
 .swiper-pagination-bullet-active {
   background-color: var(--color-sage) !important;
-}
-
-/* FullCalendar custom styles */
-.fc-theme-standard .fc-toolbar {
-  background-color: var(--color-offWhite);
-  border: none;
-  padding: 1rem 0;
-  margin-bottom: 1rem;
-}
-
-.fc-toolbar-title {
-  font-family: var(--font-heading) !important;
-  font-size: 1.5rem !important;
-  font-weight: 400 !important;
-  color: var(--color-charcoal) !important;
-}
-
-.fc-button {
-  background-color: var(--color-accent) !important;
-  border: none !important;
-  border-radius: 8px !important;
-  padding: 0.5rem 1rem !important;
-  font-family: var(--font-body) !important;
-  font-weight: 400 !important;
-  transition: all 0.3s ease !important;
-  box-shadow: none !important;
-  color: var(--color-dark) !important;
-}
-
-.fc-button:hover {
-  background-color: var(--color-accent-hover) !important;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-.fc-button-active {
-  background-color: var(--color-dark) !important;
-  color: var(--color-white) !important;
-}
-
-.fc-daygrid-day-number {
-  color: var(--color-dark) !important;
-  font-weight: 400 !important;
-}
-
-.fc-col-header-cell {
-  background-color: var(--color-blush) !important;
-  border: none !important;
-  padding: 0.75rem !important;
-}
-
-.fc-col-header-cell-cushion {
-  color: var(--color-dark) !important;
-  font-weight: 500 !important;
-  font-family: var(--font-body) !important;
-  text-transform: uppercase !important;
-  font-size: 0.8rem !important;
-  letter-spacing: 0.5px !important;
-}
-
-.fc-daygrid-day {
-  border: 1px solid rgba(212, 165, 116, 0.2) !important;
-}
-
-.fc-daygrid-day:hover {
-  background-color: rgba(250, 248, 245, 0.3) !important;
-}
-
-.fc-timegrid-slot {
-  border-color: rgba(212, 165, 116, 0.2) !important;
-}
-
-.fc-timegrid-axis {
-  border-color: rgba(212, 165, 116, 0.2) !important;
-}
-
-.fc-timegrid-slot-label {
-  color: var(--color-dark) !important;
-  font-family: var(--font-body) !important;
-  font-size: 0.85rem !important;
-}
-
-.fc-event {
-  border: none !important;
-  border-radius: 6px !important;
-  padding: 2px 6px !important;
-  font-family: var(--font-body) !important;
-  font-size: 0.8rem !important;
-  font-weight: 500 !important;
-  transition: all 0.3s ease !important;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
-}
-
-.fc-event:hover {
-  transform: translateY(-1px) !important;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
-}
-
-/* FullCalendar custom styles for Schedule component */
-.sali-1-event {
-  background: linear-gradient(135deg, #5A4F44 0%, #4A453F 100%) !important;
-  border: 2px solid rgba(255,255,255,0.1) !important;
-  color: #FFFFFF !important;
-  backdrop-filter: blur(10px) !important;
-}
-
-.sali-2-event {
-  background: linear-gradient(135deg, #D4A574 0%, #C5966A 100%) !important;
-  border: 2px solid rgba(255,255,255,0.1) !important;
-  color: #FFFFFF !important;
-  backdrop-filter: blur(10px) !important;
-}
-
-.sali-1-event:hover {
-  background: linear-gradient(135deg, #4A453F 0%, #3A352F 100%) !important;
-  box-shadow: 0 6px 20px rgba(90, 79, 68, 0.3) !important;
-}
-
-.sali-2-event:hover {
-  background: linear-gradient(135deg, #C5966A 0%, #B8860B 100%) !important;
-  box-shadow: 0 6px 20px rgba(212, 165, 116, 0.3) !important;
-}
-
-.fc-event-title {
-  color: #FFFFFF !important;
-}
-
-.fc-event-time {
-  color: #FFFFFF !important;
-}
-
-.sali-1-event .fc-event-title,
-.sali-1-event .fc-event-time {
-  color: #FFFFFF !important;
-}
-
-.sali-2-event .fc-event-title,
-.sali-2-event .fc-event-time {
-  color: #FFFFFF !important;
 }
 
 /* Font family utility classes */

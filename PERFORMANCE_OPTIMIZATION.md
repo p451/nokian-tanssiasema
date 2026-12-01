@@ -7,7 +7,11 @@
 - Registration and its form-validation dependencies are in a deferred section bundle.
 - Google Tag Manager uses Next.js `lazyOnload`.
 - Manrope and Montserrat Alternates are served as local WOFF2 files with `font-display: swap`.
-- The hero image uses the same AVIF asset for rendering and Next.js priority loading. Redundant manual image preloads were removed.
+- The hero image uses the original AVIF source for rendering and Next.js priority loading. Next.js image optimization is enabled for responsive image delivery. Redundant manual image preloads were removed.
+- Only the first dance-class image is loaded eagerly; other carousel images load as needed. This avoids competing with the hero image on initial mobile loads.
+- Schedule cards do not animate into view, avoiding the non-composited box-shadow/transform animation identified by Lighthouse.
+- Deferred gallery content reserves 900 px on mobile and 800 px on desktop before its carousel loads, reducing layout shifts when the section hydrates.
+- Logo image dimensions match their square rendered sizes to reserve layout space accurately.
 - Existing pre-optimized AVIF and WebP image assets remain under `public/images/optimized`.
 
 ## Validation

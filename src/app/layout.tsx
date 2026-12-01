@@ -137,7 +137,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               "alternateName": "Balettikoulu Katja Suova",
               "url": "https://nokiantanssiasema.fi",
               "logo": "https://nokiantanssiasema.fi/images/logo.png",
-              "image": "https://nokiantanssiasema.fi/images/optimized/hero.webp",
+              "image": "https://nokiantanssiasema.fi/images/optimized/hero.avif",
               "description": "Nokian Tanssiasema on Nokialla toimiva tanssikoulu, joka tarjoaa tanssitunteja lapsille, nuorille ja aikuisille.",
               "telephone": "+358505541382",
               "email": "info@nokiantanssiasema.fi",

@@ -314,13 +314,13 @@ const Registration = () => {
             Ilmoittautuminen
           </h2>
           <p className="paragraph_large text-center">
-            Täytä lomake ja valitse haluamasi syksyn tunnit
+            Täytä lomake ja valitse haluamasi kevään tunnit
           </p>
 
           <div className="mt-6 space-y-3">
             <div className="p-4 bg-sage/15 border border-sage/30 rounded-xl">
               <p className="text-sage font-semibold text-center">
-                Voit ilmoittautua syksyn tunneille tällä lomakkeella.
+                Voit ilmoittautua kevään tunneille tällä lomakkeella.
               </p>
             </div>
             <div className="p-4 bg-pink-50 border border-pink-300 rounded-xl">
@@ -580,7 +580,7 @@ const Registration = () => {
                   // Existing student flow
                   <>
                     <h3 className="heading_h3 mb-6">
-                      Valitse syksyn tunnit
+                      Valitse kevään tunnit
                     </h3>
 
                     <Controller
@@ -597,7 +597,7 @@ const Registration = () => {
                                 onClick={() => toggleGroup('autumnClasses')}
                                 className="w-full flex items-center justify-between p-4 text-left"
                               >
-                                <span className="font-semibold text-charcoal">Syksyn tunnit</span>
+                                <span className="font-semibold text-charcoal">Kevään tunnit</span>
                                 <span className="text-accent-primary font-semibold">{expandedGroups.autumnClasses ? 'Sulje' : 'Avaa'}</span>
                               </button>
                               {expandedGroups.autumnClasses && (

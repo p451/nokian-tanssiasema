@@ -243,6 +243,17 @@ const Schedule = () => {
         <h2 className="heading_h2 text-accent_primary mb-4 text-center">Ajankohtaista</h2>
 
         <div className="space-y-4">
+          <div className="bg-orange-50 border-l-4 border-orange-500 p-6 rounded">
+            <div className="font-bold text-orange-700 mb-2">Talven taikaa</div>
+            <div className="font-semibold text-charcoal mb-2">16.1.2027, Kerhola</div>
+            <p className="text-charcoal/80 text-sm mb-1">
+              <span className="font-semibold">Klo 13.00</span> ja <span className="font-semibold">klo 15.30</span>
+            </p>
+            <p className="text-charcoal/80 text-sm">
+              Talvimatinea yhdessä Musiikkikoulu Josette Tuomiston kanssa.
+            </p>
+          </div>
+
           <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded">
             <div className="font-bold text-green-700 mb-2">Kevätkausi</div>
             <div className="font-semibold text-charcoal mb-2">Kevätkauden alku 11.1.2027</div>
@@ -276,24 +287,6 @@ const Schedule = () => {
             </a>
           </div>
 
-          <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded">
-            <div className="font-bold text-amber-700 mb-2">Kevätnäytös</div>
-            <div className="font-semibold text-charcoal mb-2">23.5.2027</div>
-            <p className="text-charcoal/80 text-sm mb-1 font-semibold">Pirkkala-sali</p>
-            <p className="text-charcoal/80 text-sm">Urheilutie 7, Pirkkala</p>
-          </div>
-
-          <div className="bg-orange-50 border-l-4 border-orange-500 p-6 rounded">
-            <div className="font-bold text-orange-700 mb-2">Talven taikaa</div>
-            <div className="font-semibold text-charcoal mb-2">16.1.2027, Kerhola</div>
-            <p className="text-charcoal/80 text-sm mb-1">
-              <span className="font-semibold">Klo 13.00</span> ja <span className="font-semibold">klo 15.30</span>
-            </p>
-            <p className="text-charcoal/80 text-sm">
-              Talvimatinea yhdessä Musiikkikoulu Josette Tuomiston kanssa.
-            </p>
-          </div>
-
           <div className="bg-pink-50 border-l-4 border-pink-500 p-6 rounded">
             <div className="font-bold text-pink-700 mb-2">K-POP (8-11v ja 12-15v)</div>
             <div className="font-semibold text-charcoal mb-2">
@@ -305,6 +298,13 @@ const Schedule = () => {
             <a href="#register" className="text-pink-700 underline hover:text-pink-600 font-medium">
               Katso aikataulu ja ilmoittaudu {'->'}
             </a>
+          </div>
+
+          <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded">
+            <div className="font-bold text-amber-700 mb-2">Kevätnäytös</div>
+            <div className="font-semibold text-charcoal mb-2">23.5.2027</div>
+            <p className="text-charcoal/80 text-sm mb-1 font-semibold">Pirkkala-sali</p>
+            <p className="text-charcoal/80 text-sm">Urheilutie 7, Pirkkala</p>
           </div>
         </div>
       </section>

@@ -96,7 +96,7 @@ const Hero = () => {
             transition={{ duration: 0.9, delay: 1.35 }}
             className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm text-white shadow-lg backdrop-blur-sm mb-8"
           >
-            Uusi kausi alkaa 10.8.2026
+            Talven taikaa - 16.1.2027, klo 13.00 ja 15.30
           </motion.div>
 
           <motion.div

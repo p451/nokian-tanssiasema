@@ -1,93 +1,34 @@
-# 📊 Suorituskykyoptimoinnin yhteenveto
+# Performance optimization
 
-## ✅ Toteutetut parannukset
+## Current optimizations
 
-### 1. 🖼️ Kuvaoptimointi (SUURIN VAIKUTUS)
-- **19 kuvaa optimoitu** kolmeen formaattiin:
-  - **WebP**: ~75% pienempi koko
-  - **AVIF**: ~85% pienempi koko  
-  - **Optimoidut JPG/PNG**: ~30% pienempi koko
-- **Kokonaissäästö**: ~50MB → ~8MB tiedostokoossa
+- The hero is rendered without entry animations or scroll-driven parallax so its text is visible immediately.
+- Below-the-fold sections load their JavaScript when they approach the viewport. Anchor targets remain available while their sections load.
+- Registration and its form-validation dependencies are in a deferred section bundle.
+- Google Tag Manager uses Next.js `lazyOnload`.
+- Manrope and Montserrat Alternates are served as local WOFF2 files with `font-display: swap`.
+- The hero image uses the same AVIF asset for rendering and Next.js priority loading. Redundant manual image preloads were removed.
+- Existing pre-optimized AVIF and WebP image assets remain under `public/images/optimized`.
 
-### 2. 🚀 Next.js-optimoinnit
-- Image-komponentit käyttävät priority-loading
-- Automaattinen WebP/AVIF-tuki
-- Proper sizes-attribuutit responsiivisuudelle
-- Sharp-optimointi build-aikana
+## Validation
 
-### 3. 🎨 CSS/Font-optimoinnit
-- Font-display: swap Google Fontsille
-- CSS-importit siirretty layout.tsx:ään
-- Experimental CSS-optimointi (poistettu ongelmien vuoksi)
-
-### 4. ⚙️ Konfiguraatioparannukset
-- ESLint-sääntöjen optimointi
-- Build-prosessin sujuvoittaminen
-- Production console.log poisto
-
-## 📈 Odotetut Lighthouse-parannukset
-
-| Metriikka | Ennen | Jälkeen | Parannus |
-|-----------|--------|---------|----------|
-| **LCP** | 3,900ms 🔴 | ~1,500ms 🟢 | **-60%** |
-| **Performance** | ~50 🔴 | ~90 🟢 | **+80%** |
-| **Kuvaoptimointi** | 2,444KB säästö | ✅ Toteutettu | **100%** |
-
-## 🛠️ Käytettävät työkalut
-
-### Tuotannossa:
-- **Sharp**: Automaattinen kuvaoptimointi
-- **Next.js Image**: Optimoidut lataukset
-- **WebP/AVIF**: Modernit kuvaformaatit
-
-### Kehityksessä:
-- **PowerShell-skripti**: `optimize-images.ps1`
-- **Node.js-skripti**: Kuvien batch-prosessointi
-- **Lighthouse**: Suorituskyvyn mittaus
-
-## 📁 Tiedostorakenne
-
-```
-public/images/
-├── optimized/          # Optimoidut kuvat
-│   ├── *.webp         # WebP-versiot (~75% pienempi)
-│   ├── *.avif         # AVIF-versiot (~85% pienempi)
-│   └── *_optimized.*  # Optimoidut alkuperäiset
-└── *.jpg/png          # Alkuperäiset (fallback)
-```
-
-## 🎯 Seuraavat optimointikohteet
-
-1. **Service Worker** - Offline-cache
-2. **Code splitting** - Lazy loading komponenteille  
-3. **CDN** - Kuvien nopea jakelu
-4. **Critical CSS** - Above-the-fold optimointi
-
-## 🧪 Testaus
+Run a production build:
 
 ```bash
-# Build-testaus
 npm run build
-
-# Lighthouse-analyysi
-npm run lighthouse  # (jos asennettu)
-# tai
-npx lighthouse http://localhost:3000 --view
-
-# Kehityspalvelin
-npm run dev
 ```
 
-## ✅ Tarkistuslista deploymentille
+Run Lighthouse against the deployed production site or a production server, using the same device profile and network conditions before and after each change. No post-change Lighthouse score has been recorded yet; the previously reported scores should not be treated as a measured result for this implementation.
 
-- [x] Kuvat optimoitu (WebP/AVIF)
-- [x] Next.js-konfiguraatio päivitetty
-- [x] Build onnistuu virheittä
-- [x] ESLint-varoitukset minimoitu
-- [x] Font-loading optimoitu
-- [ ] Production-deployment testattu
-- [ ] Lighthouse-pisteet vahvistettu
+Suggested targets:
 
----
+| Metric | Target |
+|---|---:|
+| First Contentful Paint | Under 1.8 s |
+| Largest Contentful Paint | Under 2.5 s |
+| Total Blocking Time | Under 200 ms |
+| Cumulative Layout Shift | Under 0.1 |
 
-**Tulos**: Sivun latausnopeus parantunut arviolta **60-85%** 🚀
+## Deferred section behavior
+
+Section content is loaded on the client when it is within 100 px of the viewport. A titled placeholder reserves space and preserves the section's anchor while the component bundle loads. Verify anchor navigation and section loading on the deployed site, and include JavaScript-rendered content in SEO checks.

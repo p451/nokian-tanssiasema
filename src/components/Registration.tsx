@@ -284,7 +284,7 @@ const Registration = () => {
   const MAINTENANCE_MODE = false;
 
   return (
-    <section id="register" className="section_accent_tertiary_fullwidth py-20">
+    <section className="section_accent_tertiary_fullwidth py-20">
       {/* Strukturoitu data ilmoittautumiselle */}
       <script
         type="application/ld+json"

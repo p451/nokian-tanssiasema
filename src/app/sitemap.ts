@@ -2,32 +2,32 @@ import { MetadataRoute } from 'next'
 
 const baseUrl = 'https://nokiantanssiasema.fi'
 
-// Päivitä tämä kun sivun sisältö todella muuttuu merkittävästi
-const lastModified = new Date('2026-07-30')
-
 export default function sitemap(): MetadataRoute.Sitemap {
+  const updatedContentDate = new Date()
+  const legalContentDate = new Date('2026-07-30')
+
   return [
     {
       url: baseUrl,
-      lastModified,
+      lastModified: updatedContentDate,
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
       url: `${baseUrl}/hinnasto`,
-      lastModified,
+      lastModified: updatedContentDate,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified,
+      lastModified: legalContentDate,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms-of-use`,
-      lastModified,
+      lastModified: legalContentDate,
       changeFrequency: 'yearly',
       priority: 0.3,
     },

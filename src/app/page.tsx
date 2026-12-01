@@ -1,17 +1,51 @@
-'use client';
-
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import Footer from '@/components/Footer';
 import PerformanceMonitor from '@/components/PerformanceMonitor';
+import DeferredSection from '@/components/DeferredSection';
 
-// Komponentit ladataan normaalisti jotta ankkurilinkit toimivat
-import ClassOffering from '@/components/ClassOffering';
-import Schedule from '@/components/Schedule';
-import Gallery from '@/components/Gallery';
-import Registration from '@/components/Registration';
-import Opettajat from '@/components/Opettajat';
-import Contact from '@/components/Contact';
+const showEventStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': ['13:00', '15:30'].map((time) => ({
+    '@type': 'Event',
+    '@id': `https://nokiantanssiasema.fi/#tanssin-taikaa-${time.replace(':', '')}`,
+    name: 'TANSSIN TAIKAA – tanssin ja musiikin yhteinen juhla',
+    description:
+      'Nokian Tanssiaseman ja Musiikkikoulu Josetten yhteinen oppilasnäytös. Liput 12 €, alle 3-vuotiaat maksutta. Lippuja myydään Tanssiasemalla 7.12.2026 alkaen. Musiikkikoulun oppilaiden lippuvaraukset: josette@musiikkikoulujosette.fi.',
+    startDate: `2027-01-16T${time}:00+02:00`,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: 'Kerhola',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Nokia',
+        addressCountry: 'FI'
+      }
+    },
+    organizer: [
+      {
+        '@type': 'Organization',
+        name: 'Nokian Tanssiasema',
+        url: 'https://nokiantanssiasema.fi'
+      },
+      {
+        '@type': 'MusicSchool',
+        name: 'Musiikkikoulu Josette',
+        email: 'josette@musiikkikoulujosette.fi'
+      }
+    ],
+    offers: {
+      '@type': 'Offer',
+      price: '12',
+      priceCurrency: 'EUR',
+      validFrom: '2026-12-07T00:00:00+02:00',
+      url: 'https://nokiantanssiasema.fi/#ajankohtaista'
+    },
+    url: 'https://nokiantanssiasema.fi/#ajankohtaista'
+  }))
+};
 
 export default function Home() {
   // Strukturoitu data sivun osioille
@@ -75,6 +109,10 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(showEventStructuredData) }}
+      />
       
       <PerformanceMonitor />
       <Navigation />
@@ -111,12 +149,12 @@ Vahva tanssiperinne jatkuu nyt jo kolmannessa polvessa, kun myös Katjan tytär,
         </div>
       </section>
 
-      <ClassOffering />
-      <Schedule />
-      <Gallery />
-      <Registration />
-      <Opettajat />
-      <Contact />
+      <DeferredSection id="lajiesittely" name="classOffering" minHeight={1070} />
+      <DeferredSection id="schedule" name="schedule" minHeight={3100} />
+      <DeferredSection id="gallery" name="gallery" minHeight={680} />
+      <DeferredSection id="register" name="registration" minHeight={1180} />
+      <DeferredSection id="teachers" name="teachers" minHeight={2350} />
+      <DeferredSection id="contact" name="contact" minHeight={1680} />
       
       <Footer />
     </main>

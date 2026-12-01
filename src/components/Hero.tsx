@@ -1,22 +1,11 @@
 
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
 import Image from 'next/image';
 
 const Hero = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"]
-  });
-  
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
-
   return (
-    <section id="home" ref={ref} className="relative h-[100svh] overflow-hidden">
+    <section id="home" className="relative h-[100svh] overflow-hidden">
       {/* Staattinen logo headerin yläpuolella */}
       <div
         className="absolute top-4 left-4 z-30 flex items-start pointer-events-none select-none"
@@ -31,12 +20,10 @@ const Hero = () => {
         />
       </div>
 
-      {/* Parallax Background - optimoitu LCP:lle */}
-      <motion.div 
-        style={{ y }}
+      {/* Hero Background */}
+      <div
         className="absolute inset-0 w-full h-[120%]"
       >
-        {/* Preload kriittinen hero-kuva - optimoitu LCP:lle */}
         <Image
           src="/images/optimized/hero.avif"
           alt="Nokian Tanssiasema Hero"
@@ -49,18 +36,14 @@ const Hero = () => {
           blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
         />
         <div className="absolute inset-0 bg-neutral-inverse/50" />
-      </motion.div>
+      </div>
 
       {/* Content */}
-      <motion.div 
-        style={{ opacity }}
+      <div
         className="relative z-10 flex items-center h-full px-8 sm:px-12 lg:px-16"
       >
         <div className="text-left max-w-2xl">
-          <motion.h1
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.6, delay: 0.2 }}
+          <h1
             className="font-heading text-white mb-6"
             style={{
               fontSize: 'clamp(2.5rem, 8vw, 5rem)',
@@ -72,12 +55,9 @@ const Hero = () => {
           >
             Jokainen askel kertoo 
             tarinan
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 1.1 }}
+          <p
             className="text-white mb-8 font-body"
             style={{ 
               fontSize: 'clamp(1rem, 2vw, 1.125rem)',
@@ -88,21 +68,16 @@ const Hero = () => {
             }}
           >
             Tule mukaan yhteisöön, jossa jokainen saa tanssia omalla tavallaan. Meillä opitaan yhdessä – lempeässä ilmapiirissä, jossa saa olla keskeneräinen ja kasvaa rauhassa. Olitpa vasta alussa tai jo pidemmällä, löydät paikkasi joukosta. Aloita oma tanssipolkusi silloin kun se sinulle sopii.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.35 }}
-            className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm text-white shadow-lg backdrop-blur-sm mb-8"
+          <a
+            href="#tanssin-taikaa"
+            className="mb-8 inline-flex items-center rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm text-white shadow-lg backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Talven taikaa - 16.1.2027, klo 13.00 ja 15.30
-          </motion.div>
+            Tanssin taikaa - 16.1.2027, klo 13.00 ja 15.30
+          </a>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.5 }}
+          <div
             className="flex flex-col sm:flex-row gap-4"
           >
             <a
@@ -133,9 +108,9 @@ const Hero = () => {
             >
               Ilmoittaudu tanssimaan
             </a>
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

@@ -20,7 +20,7 @@ const Schedule = () => {
   const autumnClassesByDay = scheduleData.autumnClassesByDay;
 
   return (
-    <section id="schedule" className="section_primary_default" style={{ scrollMarginTop: '110px' }}>
+    <section className="section_primary_default">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -29,8 +29,8 @@ const Schedule = () => {
             '@type': 'WebPageElement',
             '@id': 'https://nokiantanssiasema.fi#schedule',
             name: 'Aikataulu',
-            description: 'Katso tanssituntien aikataulu',
-            url: 'https://nokiantanssiasema.fi#schedule'
+              description: 'Kevään 2027 tanssituntien aikataulut Nokian Tanssiasemalla.',
+              url: 'https://nokiantanssiasema.fi#schedule'
           })
         }}
       />
@@ -45,7 +45,7 @@ const Schedule = () => {
         >
           <h2 className="heading_h2 mb-6">Tuntitarjonta</h2>
           <p className="paragraph_large">
-            Selaa syksyn tuntitarjontaa ja aikatauluja.
+            Selaa kevään 2027 tuntitarjontaa ja aikatauluja.
           </p>
         </motion.div>
 
@@ -69,8 +69,9 @@ const Schedule = () => {
             </button>
             <button
               onClick={() => setViewMode('kpop')}
-              className={`btn text-sm sm:text-base py-2 sm:py-3 px-4 ${
-                viewMode === 'kpop' ? 'btn_accent_solid' : 'btn_ghost'
+              aria-pressed={viewMode === 'kpop'}
+              className={`btn text-sm sm:text-base py-2 sm:py-3 px-4 bg-fuchsia-600 text-white shadow-md hover:bg-fuchsia-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-700 ${
+                viewMode === 'kpop' ? 'ring-2 ring-fuchsia-300 ring-offset-2' : ''
               }`}
             >
               K-POP
@@ -237,75 +238,95 @@ const Schedule = () => {
 
       <section
         id="ajankohtaista"
-        className="max-w-3xl mx-auto my-16 px-4 py-10 rounded-2xl shadow-lg bg-white border border-accent_primary"
+        className="mx-auto my-16 max-w-6xl rounded-2xl border border-stone-200 bg-[#FAF8F5] px-4 py-10 shadow-sm sm:px-6"
         style={{ scrollMarginTop: '110px' }}
       >
-        <h2 className="heading_h2 text-accent_primary mb-4 text-center">Ajankohtaista</h2>
+        <h2 className="heading_h2 mb-8 text-center text-charcoal">Ajankohtaista</h2>
 
-        <div className="space-y-4">
-          <div className="bg-orange-50 border-l-4 border-orange-500 p-6 rounded">
-            <div className="font-bold text-orange-700 mb-2">Talven taikaa</div>
-            <div className="font-semibold text-charcoal mb-2">16.1.2027, Kerhola</div>
-            <p className="text-charcoal/80 text-sm mb-1">
-              <span className="font-semibold">Klo 13.00</span> ja <span className="font-semibold">klo 15.30</span>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <article className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+            <p className="mb-2 text-sm font-semibold tracking-wide text-accent-primary">16.1.2027</p>
+            <h3 id="tanssin-taikaa" className="mb-3 scroll-mt-28 text-xl font-bold text-charcoal">❄️ TANSSIN TAIKAA ❄️</h3>
+            <p className="mb-3 font-semibold text-charcoal">
+              Tanssin ja musiikin yhteinen juhla Kerholassa klo 13.00 ja 15.30
             </p>
-            <p className="text-charcoal/80 text-sm">
-              Talvimatinea yhdessä Musiikkikoulu Josette Tuomiston kanssa.
+            <p className="mb-4 text-sm text-charcoal/80">
+              Tervetuloa nauttimaan Tanssiaseman ja Musiikkikoulu Josetten yhteisestä oppilasnäytöksestä ❤️
             </p>
-          </div>
+            <details className="mb-4 text-sm text-charcoal/80">
+              <summary className="cursor-pointer font-semibold text-accent-primary underline underline-offset-2">
+                Lue lisää lipuista ja esiintyvistä ryhmistä
+              </summary>
+              <div className="space-y-3 pt-3">
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>Lipunmyynti alkaa maanantaina 7.12.2026.</li>
+                  <li>Lippuja myydään tanssituntien aikana Tanssiasemalla.</li>
+                  <li>Maksu MobilePaylla tai käteisellä; mieluiten tasaraha, kiitos 🫶🏻</li>
+                  <li>Lipun hinta on 12 €. Alle 3-vuotiaat pääsevät maksutta.</li>
+                </ul>
+                <p>
+                  Huomio: Tanssiaseman lastentanssi, alkeisbaletti, breikin alkeet ja aikuisryhmät eivät esiinny näytöksessä.
+                </p>
+              </div>
+            </details>
+          </article>
 
-          <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded">
-            <div className="font-bold text-green-700 mb-2">Kevätkausi</div>
-            <div className="font-semibold text-charcoal mb-2">Kevätkauden alku 11.1.2027</div>
-            <p className="text-charcoal/80 text-sm mb-3">Kevätkauden tunnit alkavat maanantaina 11.1.2027.</p>
-            <a href="#register" className="text-green-700 underline hover:text-green-600 font-medium">
-              Katso tuntitarjonta ja ilmoittaudu {'->'}
+          <article className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+            <p className="mb-2 text-sm font-semibold tracking-wide text-accent-primary">11.1.2027</p>
+            <h3 className="mb-3 text-xl font-bold text-charcoal">Kevätkausi alkaa</h3>
+            <p className="mb-4 text-sm text-charcoal/80">Kevätkauden tunnit alkavat maanantaina 11.1.2027.</p>
+            <a href="#register" className="mt-auto inline-flex w-full items-center justify-between rounded-xl bg-[#9a642f] px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-[#805126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805126]">
+              <span>Katso tuntitarjonta ja ilmoittaudu</span>
+              <span aria-hidden="true">→</span>
             </a>
-          </div>
+          </article>
 
-          <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <div className="font-bold text-blue-700">Showtanssi aikuiset edistyneet</div>
-              <span className="px-2 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">Uusi tunti</span>
+          <article className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+            <p className="mb-2 text-sm font-semibold tracking-wide text-accent-primary">Uusi tunti · tiistaisin</p>
+            <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+              <h3 className="text-xl font-bold text-charcoal">Showtanssi aikuiset edistyneet</h3>
+              <span className="rounded-full bg-accent-primary/15 px-3 py-1 text-xs font-bold text-accent-primary">Uusi</span>
             </div>
-            <div className="font-semibold text-charcoal mb-2">Tiistaisin klo 18.45-19.45</div>
-            <p className="text-charcoal/80 text-sm mb-3">Opettajana Karita Suova.</p>
-            <a href="#register" className="text-blue-700 underline hover:text-blue-600 font-medium">
-              Ilmoittaudu Karitan tunnille {'->'}
+            <p className="mb-1 font-semibold text-charcoal">Klo 18.45–19.45</p>
+            <p className="mb-4 text-sm text-charcoal/80">Opettajana Karita Suova.</p>
+            <a href="#register" className="mt-auto inline-flex w-full items-center justify-between rounded-xl bg-[#9a642f] px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-[#805126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805126]">
+              <span>Ilmoittaudu Karitan tunnille</span>
+              <span aria-hidden="true">→</span>
             </a>
-          </div>
+          </article>
 
-          <div className="bg-purple-50 border-l-4 border-purple-500 p-6 rounded">
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <div className="font-bold text-purple-700">Heels aikuiset</div>
-              <span className="px-2 py-1 rounded-full bg-purple-600 text-white text-xs font-bold">Kurssi</span>
+          <article className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+            <p className="mb-2 text-sm font-semibold tracking-wide text-accent-primary">13.1.–10.2.2027</p>
+            <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+              <h3 className="text-xl font-bold text-charcoal">Heels aikuiset</h3>
+              <span className="rounded-full bg-accent-primary/15 px-3 py-1 text-xs font-bold text-accent-primary">Kurssi</span>
             </div>
-            <div className="font-semibold text-charcoal mb-2">5 x kerran kurssi 13.1.-10.2.2027, klo 19.15-20.15</div>
-            <p className="text-charcoal/80 text-sm mb-3">Kurssin hinta 65 EUR.</p>
-            <a href="#register" className="text-purple-700 underline hover:text-purple-600 font-medium">
-              Ilmoittaudu Heels-kurssille {'->'}
+            <p className="mb-1 font-semibold text-charcoal">5 kerran kurssi · klo 19.15–20.15</p>
+            <p className="mb-4 text-sm text-charcoal/80">Kurssin hinta 65 €.</p>
+            <a href="#register" className="mt-auto inline-flex w-full items-center justify-between rounded-xl bg-[#9a642f] px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-[#805126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805126]">
+              <span>Ilmoittaudu Heels-kurssille</span>
+              <span aria-hidden="true">→</span>
             </a>
-          </div>
+          </article>
 
-          <div className="bg-pink-50 border-l-4 border-pink-500 p-6 rounded">
-            <div className="font-bold text-pink-700 mb-2">K-POP (8-11v ja 12-15v)</div>
-            <div className="font-semibold text-charcoal mb-2">
-              Lauantai 6.2., 13.2., 20.2., 27.2. ja 13.3.
-            </div>
-            <p className="text-charcoal/80 text-sm mb-1">
-              Laulu ja tanssi kahdelle ikäryhmälle. Laulu: 100 €, tanssi: 65 €, molemmat: 140 €.
+          <article className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+            <p className="mb-2 text-sm font-semibold tracking-wide text-accent-primary">6.2., 13.2., 20.2., 27.2. ja 13.3.2027</p>
+            <h3 className="mb-3 text-xl font-bold text-charcoal">K-POP · 8–11 v ja 12–15 v</h3>
+            <p className="mb-4 text-sm text-charcoal/80">
+              Laulu ja tanssi kahdelle ikäryhmälle. Laulu 100 €, tanssi 65 € tai molemmat 140 €.
             </p>
-            <a href="#register" className="text-pink-700 underline hover:text-pink-600 font-medium">
-              Katso aikataulu ja ilmoittaudu {'->'}
+            <a href="#register" className="mt-auto inline-flex w-full items-center justify-between rounded-xl bg-[#9a642f] px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-[#805126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805126]">
+              <span>Katso aikataulu ja ilmoittaudu</span>
+              <span aria-hidden="true">→</span>
             </a>
-          </div>
+          </article>
 
-          <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded">
-            <div className="font-bold text-amber-700 mb-2">Kevätnäytös</div>
-            <div className="font-semibold text-charcoal mb-2">23.5.2027</div>
-            <p className="text-charcoal/80 text-sm mb-1 font-semibold">Pirkkala-sali</p>
-            <p className="text-charcoal/80 text-sm">Urheilutie 7, Pirkkala</p>
-          </div>
+          <article className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+            <p className="mb-2 text-sm font-semibold tracking-wide text-accent-primary">23.5.2027</p>
+            <h3 className="mb-3 text-xl font-bold text-charcoal">Kevätnäytös</h3>
+            <p className="font-semibold text-charcoal">Pirkkala-sali</p>
+            <p className="mb-4 text-sm text-charcoal/80">Urheilutie 7, Pirkkala</p>
+          </article>
         </div>
       </section>
     </section>

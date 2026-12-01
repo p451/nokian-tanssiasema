@@ -5,11 +5,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://nokiantanssiasema.fi"),
   title: {
-    default: "Nokian Tanssiasema - Jokainen askel kertoo tarinan",
+    default: "Nokian Tanssiasema – Tanssikoulu Nokialla",
     template: "%s | Nokian Tanssiasema"
   },
-  description: "Nokian Tanssiasema tarjoaa monipuolisia tanssitunteja kaikenikäisille. Tule mukaan balettiin, street tanssiin ja muihin tanssityyleihin Nokialla.",
-  keywords: "tanssikoulu, baletti, nykytanssi, Nokia, tanssitunnit, opettajat, aikataulu, hinnasto",
+  description: "Nokian Tanssiasema on Nokialla toimiva tanssikoulu. Tutustu kevään 2027 tanssitunteihin, aikatauluihin ja ilmoittautumiseen lapsille, nuorille ja aikuisille.",
+  keywords: "tanssikoulu Nokia, tanssitunnit Nokia, lasten tanssi, aikuisten tanssitunnit, baletti, nykytanssi, K-POP",
   alternates: {
     canonical: "https://nokiantanssiasema.fi"
   },
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   openGraph: {
-    title: "Nokian Tanssiasema - Jokainen askel kertoo tarinan",
-    description: "Nokian Tanssiasema tarjoaa monipuolisia tanssitunteja kaikenikäisille. Tule mukaan balettiin, street tanssiin ja muihin tanssityyleihin Nokialla.",
+    title: "Nokian Tanssiasema – Tanssikoulu Nokialla",
+    description: "Kevään 2027 tanssitunnit, aikataulut ja ilmoittautuminen Nokialla. Tanssia lapsille, nuorille ja aikuisille.",
     url: "https://nokiantanssiasema.fi",
     siteName: "Nokian Tanssiasema",
     images: [
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nokian Tanssiasema - Jokainen askel kertoo tarinan",
-    description: "Nokian Tanssiasema tarjoaa monipuolisia tanssitunteja kaikenikäisille.",
+    title: "Nokian Tanssiasema – Tanssikoulu Nokialla",
+    description: "Kevään 2027 tanssitunnit, aikataulut ja ilmoittautuminen Nokialla.",
     images: ["https://nokiantanssiasema.fi/images/hero.jpg"]
   },
   robots: {
@@ -76,7 +76,7 @@ export default function RootLayout({
         {/* Google Tag Manager */}
         <Script
           id="google-tag-manager"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -109,34 +109,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           `
         }} />
         
-        {/* Font preloading optimointi - tärkeimmät ensin */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        
-        {/* Optimoitu font loading vain tärkeimmät painot */}
-        <link 
-          href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@300;400;500;600&family=Manrope:wght@300;400;500&display=swap" 
-          rel="stylesheet"
+        <link
+          rel="preload"
+          href="/fonts/manrope-variable-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
         />
-        
-        {/* Kriittisten kuvien preloading LCP-optimointiin */}
-        <link 
-          rel="preload" 
-          as="image" 
-          href="/images/optimized/hero.webp"
-          type="image/webp"
-          fetchPriority="high"
+        <link
+          rel="preload"
+          href="/fonts/montserrat-alternates-600-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
         />
-        <link 
-          rel="preload" 
-          as="image" 
-          href="/images/optimized/logo.webp"
-          type="image/webp"
-        />
-        
-        {/* DNS prefetch optimointiin */}
-        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
         
         {/* Strukturoitu data Googlea varten */}
         <script 
@@ -144,13 +130,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "DanceSchool",
+              "@type": "LocalBusiness",
+              "@id": "https://nokiantanssiasema.fi/#business",
+              "additionalType": "https://schema.org/EducationalOrganization",
               "name": "Nokian Tanssiasema",
               "alternateName": "Balettikoulu Katja Suova",
               "url": "https://nokiantanssiasema.fi",
               "logo": "https://nokiantanssiasema.fi/images/logo.png",
               "image": "https://nokiantanssiasema.fi/images/optimized/hero.webp",
-              "description": "Nokian Tanssiasema tarjoaa monipuolisia tanssitunteja kaikenikäisille. Tule mukaan balettiin, street tanssiin ja muihin tanssityyleihin Nokialla.",
+              "description": "Nokian Tanssiasema on Nokialla toimiva tanssikoulu, joka tarjoaa tanssitunteja lapsille, nuorille ja aikuisille.",
               "telephone": "+358505541382",
               "email": "info@nokiantanssiasema.fi",
               "address": {
@@ -160,6 +148,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 "addressLocality": "Nokia",
                 "addressCountry": "FI"
               },
+              "areaServed": {
+                "@type": "City",
+                "name": "Nokia"
+              },
+              "hasMap": "https://maps.google.com/?q=Nokian+valtatie+25a,+37100+Nokia",
               "sameAs": [
                 "https://www.facebook.com/nokiantanssiasema",
                 "https://www.instagram.com/nokiantanssiasema"

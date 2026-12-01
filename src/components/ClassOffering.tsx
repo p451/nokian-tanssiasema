@@ -94,7 +94,6 @@ export default function ClassOffering() {
 
 	return (
 	   <section
-		   id="lajiesittely"
 		   className="section_secondary py-20"
 		   style={{ scrollMarginTop: '110px' }}
 	   >

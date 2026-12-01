@@ -103,7 +103,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="section_primary_default_fullwidth py-20">
+    <section className="section_primary_default_fullwidth py-20">
       {/* Strukturoitu data yhteystiedoille */}
       <script
         type="application/ld+json"
@@ -132,7 +132,7 @@ const Contact = () => {
           </h2>
           <p className="paragraph_large">
             Onko sinulla kysymyksiä tunneistamme tai haluatko tietää lisää? 
-            Otamme mielellämme vastaan viestesi!
+            Otamme mielellämme vastaan viestisi!
           </p>
         </motion.div>
 

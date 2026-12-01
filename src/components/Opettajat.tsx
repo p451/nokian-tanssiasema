@@ -73,7 +73,7 @@ Katjan vuosien pitkäjänteisen ja tavoitteellisen opetustyönsä ansiosta häne
   }, [selectedTeacher]);
 
   return (
-    <section id="teachers" className="section_primary_default_fullwidth py-20">
+    <section className="section_primary_default_fullwidth py-20">
       {/* Strukturoitu data opettajille */}
       <script
         type="application/ld+json"

@@ -42,8 +42,10 @@ const Gallery = () => {
 
   ];
 
+  const carouselImages = [...images, ...images];
+
   return (
-    <section id="gallery" className="section_secondary_fullwidth py-20">
+    <section className="section_secondary_fullwidth py-20">
       {/* Strukturoitu data gallerialle */}
       <script
         type="application/ld+json"
@@ -143,7 +145,7 @@ const Gallery = () => {
             }}
             className="gallery-swiper smooth-gallery"
           >
-            {images.map((image, index) => (
+            {carouselImages.map((image, index) => (
               <SwiperSlide key={index}>
                 <motion.div
                   whileHover={{ scale: 1.05 }}

@@ -20,7 +20,7 @@ const Schedule = () => {
   const autumnClassesByDay = scheduleData.autumnClassesByDay;
 
   return (
-    <section className="section_primary_default">
+    <section className="section_primary_default" style={{ paddingBottom: '2rem' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -235,7 +235,7 @@ const Schedule = () => {
 
       <section
         id="ajankohtaista"
-        className="mx-auto my-16 max-w-6xl rounded-2xl border border-stone-200 bg-[#FAF8F5] px-4 py-10 shadow-sm sm:px-6"
+        className="mx-auto mt-12 mb-0 max-w-6xl rounded-2xl border border-stone-200 bg-[#FAF8F5] px-4 py-10 shadow-sm sm:px-6"
         style={{ scrollMarginTop: '110px' }}
       >
         <h2 className="heading_h2 mb-8 text-center text-charcoal">Ajankohtaista</h2>

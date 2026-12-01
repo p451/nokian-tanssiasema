@@ -76,32 +76,6 @@ html {
   src: url('/fonts/montserrat-alternates-600-latin.woff2') format('woff2');
 }
 
-@media (min-width: 768px) {
-  .deferred-section--classOffering {
-    min-height: 1000px !important;
-  }
-
-  .deferred-section--schedule {
-    min-height: 2350px !important;
-  }
-
-  .deferred-section--gallery {
-    min-height: 800px !important;
-  }
-
-  .deferred-section--registration {
-    min-height: 1030px !important;
-  }
-
-  .deferred-section--teachers {
-    min-height: 1150px !important;
-  }
-
-  .deferred-section--contact {
-    min-height: 1000px !important;
-  }
-}
-
 /* Tailwind Layer Organization */
 @layer base {
   /* Base typography setup */

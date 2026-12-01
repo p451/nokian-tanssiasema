@@ -133,7 +133,7 @@ const DeferredSection = ({ id, name, minHeight }: DeferredSectionProps) => {
       id={id}
       ref={sectionRef}
       className={`deferred-section deferred-section--${name}`}
-      style={{ minHeight, scrollMarginTop: '110px' }}
+      style={{ minHeight: Section || loadFailed ? undefined : minHeight, scrollMarginTop: '110px' }}
     >
       {Section ? (
         <Section />

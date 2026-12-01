@@ -44,7 +44,7 @@ const Gallery = () => {
   const carouselImages = [...images, ...images];
 
   return (
-    <section className="section_secondary_fullwidth py-20">
+    <section className="section_secondary_fullwidth pt-8 pb-20">
       {/* Strukturoitu data gallerialle */}
       <script
         type="application/ld+json"

@@ -275,7 +275,7 @@ const Schedule = () => {
             <p className="mb-2 text-sm font-semibold tracking-wide text-accent-primary">11.1.2027</p>
             <h3 className="mb-3 text-xl font-bold text-charcoal">Kevätkausi alkaa</h3>
             <p className="mb-4 text-sm text-charcoal/80">Kevätkauden tunnit alkavat maanantaina 11.1.2027.</p>
-            <a href="#register" className="mt-auto inline-flex w-full items-center justify-between rounded-xl bg-[#9a642f] px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-[#805126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805126]">
+            <a href="#register" className="btn btn_accent_solid mt-auto w-full">
               <span>Katso tuntitarjonta ja ilmoittaudu</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -289,7 +289,7 @@ const Schedule = () => {
             </div>
             <p className="mb-1 font-semibold text-charcoal">Klo 18.45–19.45</p>
             <p className="mb-4 text-sm text-charcoal/80">Opettajana Karita Suova.</p>
-            <a href="#register" className="mt-auto inline-flex w-full items-center justify-between rounded-xl bg-[#9a642f] px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-[#805126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805126]">
+            <a href="#register" className="btn btn_accent_solid mt-auto w-full">
               <span>Ilmoittaudu Karitan tunnille</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -303,7 +303,7 @@ const Schedule = () => {
             </div>
             <p className="mb-1 font-semibold text-charcoal">5 kerran kurssi · klo 19.15–20.15</p>
             <p className="mb-4 text-sm text-charcoal/80">Kurssin hinta 65 €.</p>
-            <a href="#register" className="mt-auto inline-flex w-full items-center justify-between rounded-xl bg-[#9a642f] px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-[#805126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805126]">
+            <a href="#register" className="btn btn_accent_solid mt-auto w-full">
               <span>Ilmoittaudu Heels-kurssille</span>
               <span aria-hidden="true">→</span>
             </a>
@@ -315,7 +315,7 @@ const Schedule = () => {
             <p className="mb-4 text-sm text-charcoal/80">
               Laulu ja tanssi kahdelle ikäryhmälle. Laulu 100 €, tanssi 65 € tai molemmat 140 €.
             </p>
-            <a href="#register" className="mt-auto inline-flex w-full items-center justify-between rounded-xl bg-[#9a642f] px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-[#805126] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805126]">
+            <a href="#register" className="btn btn_accent_solid mt-auto w-full">
               <span>Katso aikataulu ja ilmoittaudu</span>
               <span aria-hidden="true">→</span>
             </a>

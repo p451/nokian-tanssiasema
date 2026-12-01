@@ -30,6 +30,13 @@ const HinnastoContent = () => {
     { sessions: '15 krt', price: '130€' }
   ];
 
+  const coursePricing = [
+    { name: 'Heels aikuiset - 5 kerran kurssi', price: '65€' },
+    { name: 'K-POP Tanssi', price: '65€' },
+    { name: 'K-POP Laulu', price: '100€' },
+    { name: 'K-POP Tanssi + laulu', price: '140€' }
+  ];
+
   return (
     <div className="min-h-screen pt-24">
       <section className="section_primary_default_fullwidth py-20">
@@ -133,6 +140,25 @@ const HinnastoContent = () => {
                       {item.sessions}
                     </div>
                     <div className="paragraph_default font-bold text-accent-primary">
+                      {item.price}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="space-y-3 mb-6">
+                {coursePricing.map((item, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4, delay: 0.8 + index * 0.1 }}
+                    className="grid grid-cols-2 gap-4 py-4 border-b border-charcoal/10"
+                  >
+                    <div className="paragraph_default text-center font-medium">
+                      {item.name}
+                    </div>
+                    <div className="paragraph_default text-center font-bold text-accent-primary">
                       {item.price}
                     </div>
                   </motion.div>

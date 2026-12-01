@@ -23,7 +23,8 @@ const Registration = () => {
   const [previousExperienceError, setPreviousExperienceError] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [expandedGroups, setExpandedGroups] = useState({
-    autumnClasses: false
+    autumnClasses: false,
+    kpopClasses: false
   });
   const totalSteps = 4;
 
@@ -60,11 +61,25 @@ const Registration = () => {
     }))
   );
 
-  const classLookup = new Map(
-    autumnDanceClasses.map((danceClass) => [danceClass.value, danceClass.label])
+  const kpopDanceClasses = scheduleData.kpopClasses.flatMap((kpopClass) =>
+    ['Laulu', 'Tanssi', 'Laulu + tanssi'].map((choice) => ({
+      value: createClassValue('k-pop', kpopClass.age, {
+        time: choice,
+        class: `K-POP ${choice} (${kpopClass.age})`
+      }),
+      label: `K-POP ${choice} (${kpopClass.age})`,
+      description: `${scheduleData.kpopSeasonLabel} | ${scheduleData.kpopDates.join(', ')} | Laulu ja tanssi`,
+      group: 'K-POP'
+    }))
   );
 
-  const toggleGroup = (group: 'autumnClasses') => {
+  const allRegistrationClasses = [...autumnDanceClasses, ...kpopDanceClasses];
+
+  const classLookup = new Map(
+    allRegistrationClasses.map((danceClass) => [danceClass.value, danceClass.label])
+  );
+
+  const toggleGroup = (group: 'autumnClasses' | 'kpopClasses') => {
     setExpandedGroups((previous) => ({
       ...previous,
       [group]: !previous[group]
@@ -219,7 +234,14 @@ const Registration = () => {
     'Aikuisbaletti jatkotaso',
     'Aikuisbaletti alkeet/perustaso',
     'Aikuisbaletti avoin taso',
-    'Heels',
+    'Showtanssi aikuiset edistyneet (Uusi)',
+    'Heels aikuiset (Uusi kurssi)',
+    'K-POP Laulu (8-11v)',
+    'K-POP Tanssi (8-11v)',
+    'K-POP Laulu + tanssi (8-11v)',
+    'K-POP Laulu (12-15v)',
+    'K-POP Tanssi (12-15v)',
+    'K-POP Laulu + tanssi (12-15v)',
     'Lyrical',
     'Zumba',
     'Kärkitossut',
@@ -616,8 +638,93 @@ const Registration = () => {
                                                   className="w-4 h-4 bg-gray-100 border-gray-300 rounded focus:ring-2 text-accent-primary focus:ring-accent-primary"
                                                 />
                                                 <span className="ml-2 font-medium text-sm text-charcoal">{classLabel}</span>
+                                                {classItem.class === 'Showtanssi aikuiset edistyneet' && (
+                                                  <span className="ml-2 px-2 py-0.5 rounded-full bg-blue-600 text-white text-xs font-bold">
+                                                    Uusi
+                                                  </span>
+                                                )}
+                                                {classItem.class.includes('Heels aikuiset') && (
+                                                  <span className="ml-2 px-2 py-0.5 rounded-full bg-purple-600 text-white text-xs font-bold">
+                                                    Uusi kurssi
+                                                  </span>
+                                                )}
                                               </div>
                                               <p className="paragraph_small text-charcoal/70">{classDescription}</p>
+                                            </label>
+                                          );
+                                        })}
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                            <div className="border border-gray-200 rounded-lg bg-white">
+                              <button
+                                type="button"
+                                onClick={() => toggleGroup('kpopClasses')}
+                                className="w-full flex items-center justify-between p-4 text-left"
+                              >
+                                <span className="font-semibold text-charcoal">K-POP</span>
+                                <span className="text-accent-primary font-semibold">{expandedGroups.kpopClasses ? 'Sulje' : 'Avaa'}</span>
+                              </button>
+                              {expandedGroups.kpopClasses && (
+                                <div className="px-4 pb-4 space-y-4 border-t border-gray-100">
+                                  <div className="text-sm text-charcoal/70 font-medium">{scheduleData.kpopSeasonLabel}</div>
+                                  <div className="text-sm text-charcoal/70">
+                                    {scheduleData.kpopDates.join(', ')}
+                                  </div>
+                                  {scheduleData.kpopClasses.map((kpopClass) => (
+                                    <div key={kpopClass.age} className="border rounded-lg p-4 border-gray-200 bg-white">
+                                      <h4 className="heading_h5 text-charcoal mb-3">Ikäryhmä {kpopClass.age}</h4>
+                                      <div className="grid grid-cols-1 gap-3">
+                                        {[
+                                          {
+                                            choice: 'Laulu',
+                                            time: kpopClass.singing,
+                                            className: `K-POP Laulu (${kpopClass.age})`
+                                          },
+                                          {
+                                            choice: 'Tanssi',
+                                            time: kpopClass.dance,
+                                            className: `K-POP Tanssi (${kpopClass.age})`
+                                          },
+                                          {
+                                            choice: 'Laulu + tanssi',
+                                            time: `${kpopClass.singing} / ${kpopClass.dance}`,
+                                            className: `K-POP Laulu + tanssi (${kpopClass.age})`
+                                          }
+                                        ].map((kpopOption) => {
+                                          const classValue = createClassValue('k-pop', kpopClass.age, {
+                                            time: kpopOption.choice,
+                                            class: kpopOption.className
+                                          });
+                                          const isSelected = selectedValues.includes(classValue);
+                                          return (
+                                            <label
+                                              key={classValue}
+                                              className={`relative flex flex-col p-3 border-2 rounded-lg cursor-pointer transition-all duration-200 ${
+                                                isSelected
+                                                  ? 'border-accent-primary bg-accent-primary/5'
+                                                  : 'border-gray-200 hover:border-accent-primary/50'
+                                              }`}
+                                            >
+                                              <div className="flex items-center mb-2">
+                                                <input
+                                                  type="checkbox"
+                                                  checked={isSelected}
+                                                  onChange={(e) => {
+                                                    if (e.target.checked) {
+                                                      field.onChange([...selectedValues, classValue]);
+                                                    } else {
+                                                      field.onChange(selectedValues.filter((v: string) => v !== classValue));
+                                                    }
+                                                  }}
+                                                  className="w-4 h-4 bg-gray-100 border-gray-300 rounded focus:ring-2 text-accent-primary focus:ring-accent-primary"
+                                                />
+                                                <span className="ml-2 font-medium text-sm text-charcoal">{kpopOption.className}</span>
+                                              </div>
+                                              <p className="paragraph_small text-charcoal/70">Klo {kpopOption.time}</p>
                                             </label>
                                           );
                                         })}

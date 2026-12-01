@@ -1,5 +1,29 @@
 {
   "autumnSeasonLabel": "Lukujärjestys 2026-2027",
+  "kpopSeasonLabel": "K-POP 2027",
+  "kpopDates": [
+    "Lauantai 6.2.",
+    "Lauantai 13.2.",
+    "Lauantai 20.2.",
+    "Lauantai 27.2.",
+    "Lauantai 13.3."
+  ],
+  "kpopClasses": [
+    {
+      "age": "8-11v",
+      "singing": "12.30-13.15",
+      "singingInstructor": "Josette Tuomisto",
+      "dance": "13.30-14.30",
+      "danceInstructors": "Marika Kohtamäki ja Ida Seluska"
+    },
+    {
+      "age": "12-15v",
+      "singing": "13.30-14.15",
+      "singingInstructor": "Josette Tuomisto",
+      "dance": "14.30-15.30",
+      "danceInstructors": "Marika Kohtamäki ja Ida Seluska"
+    }
+  ],
   "autumnClassesByDay": {
     "Maanantai": [
       {
@@ -45,6 +69,11 @@
         "instructor": "Katja"
       },
       {
+        "time": "18.45-19.45",
+        "class": "Showtanssi aikuiset edistyneet",
+        "instructor": "Karita"
+      },
+      {
         "time": "19.30-20.00",
         "class": "Kärkitossut aikuiset perus/jatko",
         "instructor": "Katja"
@@ -58,7 +87,7 @@
       },
       {
         "time": "17.00-17.30",
-        "class": "Lastentanssi (3-4v)",
+        "class": "Lastentanssi (3-5v)",
         "instructor": "Tiia-Maria"
       },
       {
@@ -83,7 +112,7 @@
       },
       {
         "time": "19.15-20.15",
-        "class": "Heels aikuiset",
+        "class": "Heels aikuiset - kurssi (5x), 13.1.-10.2.",
         "instructor": "Tiia-Maria"
       }
     ],

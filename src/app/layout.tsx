@@ -13,22 +13,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://nokiantanssiasema.fi"
   },
-  icons: {
-    icon: [
-      { url: '/images/logo.png', sizes: '32x32', type: 'image/png' },
-      { url: '/images/logo.png', sizes: '16x16', type: 'image/png' }
-    ],
-    apple: [
-      { url: '/images/logo.png', sizes: '180x180', type: 'image/png' }
-    ],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/images/logo.png',
-        color: '#D4A574'
-      }
-    ]
-  },
   manifest: '/manifest.json',
   openGraph: {
     title: "Nokian Tanssiasema – Tanssikoulu Nokialla",
@@ -136,7 +120,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               "name": "Nokian Tanssiasema",
               "alternateName": "Balettikoulu Katja Suova",
               "url": "https://nokiantanssiasema.fi",
-              "logo": "https://nokiantanssiasema.fi/images/logo.png",
+              "logo": "https://nokiantanssiasema.fi/images/logo-brand.png",
               "image": "https://nokiantanssiasema.fi/images/optimized/hero.avif",
               "description": "Nokian Tanssiasema on Nokialla toimiva tanssikoulu, joka tarjoaa tanssitunteja lapsille, nuorille ja aikuisille.",
               "telephone": "+358505541382",

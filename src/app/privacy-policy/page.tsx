@@ -8,8 +8,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://nokiantanssiasema.fi/privacy-policy'
   },
+  // Ei hakutuloksiin: lakisivut eivät saa näkyä Googlen sivulinkkeinä.
   robots: {
-    index: true,
+    index: false,
     follow: true
   }
 };

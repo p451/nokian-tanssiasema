@@ -12,7 +12,9 @@ const Footer = () => {
     ],
     classes: [
       { label: 'Lajiesittely', href: '#lajiesittely' },
-      { label: 'Aikataulu', href: '#schedule' },
+      { label: 'Aloita tanssi nyt', href: '/aloita-tanssi' },
+      { label: 'Aikataulu', href: '/aikataulu' },
+      { label: 'Ajankohtaista', href: '/ajankohtaista' },
       { label: 'Kokeilutunnit', href: '#register' },
       { label: 'Käyttöehdot', href: '/terms-of-use' }
     ],

@@ -170,7 +170,7 @@ export default function ClassOffering() {
 										</p>
 
 <Link
-  href="#register"
+  href="/#register"
   className="btn btn_primary_solid px-4 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-md hover:opacity-90 transition-opacity duration-200 text-center inline-block mt-auto"
 >
   Ilmoittaudu

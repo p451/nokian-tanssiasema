@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import Footer from '@/components/Footer';
@@ -130,21 +131,21 @@ Vahva tanssiperinne jatkuu nyt jo kolmannessa polvessa, kun myös Katjan tytär,
           
           {/* Sisäiset linkit Googlen sitelinkkejä varten */}
           <div className="flex flex-wrap justify-center gap-4 mt-8">
-            <a href="#lajiesittely" className="text-accent-primary hover:underline font-medium">
-              Tutustu lajeihin
-            </a>
+            <Link href="/aloita-tanssi" className="text-accent-primary hover:underline font-medium">
+              Aloita tanssi nyt
+            </Link>
             <span className="text-neutral-400">•</span>
-            <a href="#teachers" className="text-accent-primary hover:underline font-medium">
-              Opettajat
-            </a>
-            <span className="text-neutral-400">•</span>
-            <a href="#schedule" className="text-accent-primary hover:underline font-medium">
+            <Link href="/aikataulu" className="text-accent-primary hover:underline font-medium">
               Aikataulu
-            </a>
+            </Link>
             <span className="text-neutral-400">•</span>
-            <a href="/hinnasto" className="text-accent-primary hover:underline font-medium">
+            <Link href="/ajankohtaista" className="text-accent-primary hover:underline font-medium">
+              Ajankohtaista
+            </Link>
+            <span className="text-neutral-400">•</span>
+            <Link href="/hinnasto" className="text-accent-primary hover:underline font-medium">
               Hinnasto
-            </a>
+            </Link>
           </div>
         </div>
       </section>

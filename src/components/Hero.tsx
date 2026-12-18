@@ -91,22 +91,6 @@ const Hero = () => {
             <a
               href="#register"
               className="btn btn_light_outlined btn_large"
-              onClick={(e) => {
-                e.preventDefault();
-                const element = document.getElementById('register');
-                if (element) {
-                  // Eri offset mobiilille ja desktopille
-                  const isMobile = window.innerWidth < 768;
-                  const headerOffset = isMobile ? 20 : 80; // Pienempi offset mobiilille
-                  const elementPosition = element.getBoundingClientRect().top;
-                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                  window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                  });
-                }
-              }}
             >
               Ilmoittaudu tanssimaan
             </a>

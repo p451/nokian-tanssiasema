@@ -4,6 +4,7 @@ import Hero from '@/components/Hero';
 import Footer from '@/components/Footer';
 import PerformanceMonitor from '@/components/PerformanceMonitor';
 import DeferredSection from '@/components/DeferredSection';
+import HashScrollManager from '@/components/HashScrollManager';
 
 const showEventStructuredData = {
   '@context': 'https://schema.org',
@@ -116,6 +117,7 @@ export default function Home() {
       />
       
       <PerformanceMonitor />
+      <HashScrollManager />
       <Navigation />
       <Hero />
       

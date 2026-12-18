@@ -30,25 +30,11 @@ const Navigation = () => {
   // Määritellään tekstiväri taustan perusteella
   const navTextColor = scrolled ? 'text_white' : 'text_charcoal';
 
-  // Handle smooth scroll with offset
+  // #-linkit (osiot) hoitaa HashScrollManager, joka lataa laiskat osiot ennen vieritystä.
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('#')) return;
     e.preventDefault();
-    
-    if (href.startsWith('#')) {
-      const targetId = href.substring(1);
-      const targetElement = document.getElementById(targetId);
-      
-      if (targetElement) {
-        const offsetTop = targetElement.offsetTop - 110; // Account for fixed header
-        window.scrollTo({
-          top: offsetTop,
-          behavior: 'smooth'
-        });
-      }
-    } else {
-      // For external links, use normal navigation
-      window.location.href = href;
-    }
+    window.location.href = href;
   };
 
   return (

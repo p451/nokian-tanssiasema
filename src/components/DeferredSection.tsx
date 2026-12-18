@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { LOAD_ALL_SECTIONS_EVENT } from '@/utils/scrollToSection';
 
 type SectionName =
   | 'classOffering'
@@ -45,31 +46,16 @@ const DeferredSection = ({ id, name, minHeight }: DeferredSectionProps) => {
 
     let cancelled = false;
     let loadStarted = false;
-    let shouldScrollToHash = false;
-    const isScheduleHash = () =>
-      name === 'schedule' &&
-      ['#ajankohtaista', '#tanssin-taikaa'].includes(window.location.hash);
-    const loadSection = (scrollToCurrentHash = false) => {
-      shouldScrollToHash = shouldScrollToHash || scrollToCurrentHash;
+    let observer: IntersectionObserver | null = null;
+
+    const loadSection = () => {
       if (loadStarted) return;
       loadStarted = true;
+      observer?.disconnect();
 
       void sectionLoaders[name]()
         .then((module) => {
-          if (!cancelled) {
-            setSection(() => module.default);
-            if (shouldScrollToHash) {
-              requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                  const targetId = window.location.hash.slice(1) || 'ajankohtaista';
-                  document.getElementById(targetId)?.scrollIntoView({
-                    block: 'start',
-                    behavior: 'auto'
-                  });
-                });
-              });
-            }
-          }
+          if (!cancelled) setSection(() => module.default);
         })
         .catch((error: unknown) => {
           console.error(`Failed to load the ${name} section`, error);
@@ -77,54 +63,25 @@ const DeferredSection = ({ id, name, minHeight }: DeferredSectionProps) => {
         });
     };
 
-    const handleHashChange = () => {
-      if (isScheduleHash()) {
-        loadSection(true);
-      }
-    };
+    // Osiolinkki (esim. Ilmoittaudu) pyytää lataamaan kaikki osiot ennen vieritystä.
+    window.addEventListener(LOAD_ALL_SECTIONS_EVENT, loadSection);
 
-    const handleAnchorClick = (event: MouseEvent) => {
-      if (
-        name === 'schedule' &&
-        event.target instanceof Element &&
-        event.target.closest('a[href="#ajankohtaista"], a[href="#tanssin-taikaa"]')
-      ) {
-        loadSection(true);
-      }
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    document.addEventListener('click', handleAnchorClick, true);
-
-    if (isScheduleHash()) {
-      loadSection(true);
-    }
-
-    if (!('IntersectionObserver' in window)) {
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) loadSection();
+        },
+        { rootMargin: '100px 0px' }
+      );
+      observer.observe(element);
+    } else {
       loadSection();
-      return () => {
-        cancelled = true;
-        window.removeEventListener('hashchange', handleHashChange);
-        document.removeEventListener('click', handleAnchorClick, true);
-      };
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          loadSection();
-        }
-      },
-      { rootMargin: '100px 0px' }
-    );
-
-    observer.observe(element);
     return () => {
       cancelled = true;
-      observer.disconnect();
-      window.removeEventListener('hashchange', handleHashChange);
-      document.removeEventListener('click', handleAnchorClick, true);
+      observer?.disconnect();
+      window.removeEventListener(LOAD_ALL_SECTIONS_EVENT, loadSection);
     };
   }, [name]);
 
@@ -132,6 +89,7 @@ const DeferredSection = ({ id, name, minHeight }: DeferredSectionProps) => {
     <div
       id={id}
       ref={sectionRef}
+      data-loaded={Section || loadFailed ? 'true' : 'false'}
       className={`deferred-section deferred-section--${name}`}
       style={{ minHeight: Section || loadFailed ? undefined : minHeight, scrollMarginTop: '110px' }}
     >

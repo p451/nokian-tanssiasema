@@ -1,5 +1,21 @@
 import { z } from 'zod';
 
+// Ikä täysinä vuosina (YYYY-MM-DD). Sama laskenta kuin palvelimella.
+export const ageFromBirthDate = (value?: string): number | null => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value ?? '');
+  if (!match) return null;
+  const [year, month, day] = match.slice(1).map(Number);
+  const now = new Date();
+  let age = now.getUTCFullYear() - year;
+  if (now.getUTCMonth() + 1 < month || (now.getUTCMonth() + 1 === month && now.getUTCDate() < day)) age -= 1;
+  return age;
+};
+
+export const isMinorBirthDate = (value?: string) => {
+  const age = ageFromBirthDate(value);
+  return age !== null && age < 18;
+};
+
 export const registrationSchema = z.object({
   // Personal Information
   firstName: z.string().min(2, 'Etunimi vaaditaan'),
@@ -29,15 +45,9 @@ export const registrationSchema = z.object({
   marketingConsent: z.boolean().optional()
 }).refine((data) => {
   // If student is under 18, emergency contact fields are required
-  if (data.birthDate) {
-    const birthYear = new Date(data.birthDate).getFullYear();
-    const currentYear = new Date().getFullYear();
-    const isMinor = (currentYear - birthYear) < 18;
-    
-    if (isMinor) {
-      return data.emergencyContact && data.emergencyContact.length > 0 && 
-             data.emergencyPhone && data.emergencyPhone.length > 0;
-    }
+  if (isMinorBirthDate(data.birthDate)) {
+    return !!data.emergencyContact && data.emergencyContact.length > 0 &&
+           !!data.emergencyPhone && data.emergencyPhone.length > 0;
   }
   return true;
 }, {

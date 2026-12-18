@@ -5,10 +5,12 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { contactSchema, type ContactFormData } from '../utils/formValidation';
+import { useBotTrap } from './useBotTrap';
 
 const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const { trapField, botFields } = useBotTrap();
 
   const {
     register,
@@ -27,7 +29,7 @@ const Contact = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, ...botFields() }),
       });
 
       const result = await response.json();
@@ -254,7 +256,8 @@ const Contact = () => {
                 </motion.div>
               )}
 
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 relative">
+                {trapField}
                 <div>
                   <label className="paragraph_small font-medium text-charcoal mb-2 block">
                     Nimi *

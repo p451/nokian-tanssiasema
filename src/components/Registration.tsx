@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { registrationSchema, type RegistrationFormData } from '../utils/formValidation';
+import { registrationSchema, isMinorBirthDate, type RegistrationFormData } from '../utils/formValidation';
+import { useBotTrap } from './useBotTrap';
 import scheduleData from '../data/schedule.json';
 
 const Registration = () => {
@@ -22,6 +23,7 @@ const Registration = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [previousExperienceError, setPreviousExperienceError] = useState('');
   const [submitError, setSubmitError] = useState('');
+  const { trapField, botFields } = useBotTrap();
   const [expandedGroups, setExpandedGroups] = useState({
     autumnClasses: false,
     kpopClasses: false
@@ -131,7 +133,7 @@ const Registration = () => {
     } else if (currentStep === 3) {
       // Check if guardian fields are needed and validate them manually
       const birthDate = watch('birthDate');
-      const isMinor = birthDate ? (new Date().getFullYear() - new Date(birthDate).getFullYear()) < 18 : false;
+      const isMinor = isMinorBirthDate(birthDate);
       
       if (isMinor) {
         const emergencyContact = watch('emergencyContact');
@@ -199,7 +201,8 @@ const Registration = () => {
         },
         body: JSON.stringify({
           ...data,
-          danceClasses: selectedDanceClassLabels
+          danceClasses: selectedDanceClassLabels,
+          ...botFields()
         }),
       });
 
@@ -358,6 +361,7 @@ const Registration = () => {
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className={`bg-white rounded-2xl p-4 sm:p-6 lg:p-8 shadow-lg ${MAINTENANCE_MODE ? 'pointer-events-none select-none opacity-40' : ''}`}>
+          {trapField}
           <AnimatePresence mode="wait">
             {currentStep === 1 && (
               <motion.div
@@ -772,7 +776,7 @@ const Registration = () => {
                 <div className="space-y-6">
                   {(() => {
                     const birthDate = watch('birthDate');
-                    const isMinor = birthDate ? (new Date().getFullYear() - new Date(birthDate).getFullYear()) < 18 : false;
+                    const isMinor = isMinorBirthDate(birthDate);
                     
                     return (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
@@ -839,7 +843,7 @@ const Registration = () => {
                       <p><strong>Puhelinnumero:</strong> {watch('phone')}</p>
                       {(() => {
                         const birthDate = watch('birthDate');
-                        const isMinor = birthDate ? (new Date().getFullYear() - new Date(birthDate).getFullYear()) < 18 : false;
+                        const isMinor = isMinorBirthDate(birthDate);
                         const emergencyContact = watch('emergencyContact');
                         const emergencyPhone = watch('emergencyPhone');
                         

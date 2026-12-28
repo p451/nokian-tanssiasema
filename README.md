@@ -30,5 +30,6 @@ npm run start
 - `src/data` sisältää aikataulut ja lakitekstit.
 - `public/images` sisältää alkuperäiset kuvalähteet; `public/images/optimized` sisältää sivuston käyttämät esikäsitellyt kuvat.
 - `netlify/functions` sisältää yhteydenotto- ja ilmoittautumislomakkeiden palvelintoiminnot.
+- Lomakeviestit lähtevät info@-postin oman palvelimen kautta, kun ympäristömuuttuja `MAIL_SMTP_PASSWORD` (info@-postilaatikon salasana) on asetettu. Muuten ja virhetilanteissa käytetään Brevoa (`BREVO_SMTP_USER`, `BREVO_SMTP_PASSWORD`).
 
 Kuvien optimointiskripti on `optimize-images.js`; se lukee kuvalähteet `public/images`-kansiosta ja kirjoittaa tulokset `public/images/optimized`-kansioon.

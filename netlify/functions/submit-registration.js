@@ -1,4 +1,4 @@
-const nodemailer = require('nodemailer');
+const { sendFormMail, errorLabel } = require('../lib/send-mail');
 
 // Sallitut sivustot, joilta lomakkeen saa lähettää.
 const ALLOWED_ORIGINS = [
@@ -180,29 +180,16 @@ Ilmoittautumisaika: ${new Date().toLocaleString('fi-FI', { timeZone: 'Europe/Hel
     `;
 
   try {
-    const transporter = nodemailer.createTransport({
-      host: 'smtp-relay.brevo.com',
-      port: 587,
-      secure: false,
-      requireTLS: true,
-      auth: {
-        user: process.env.BREVO_SMTP_USER,
-        pass: process.env.BREVO_SMTP_PASSWORD
-      }
-    });
-
-    await transporter.sendMail({
-      from: '"Nokian Tanssiasema" <info@nokiantanssiasema.fi>',
-      to: 'info@nokiantanssiasema.fi',
+    const route = await sendFormMail({
       subject: `${flagPrefix}Uusi ilmoittautuminen: ${firstName} ${lastName}`,
       text: `${flagNote}Lähettäjän sähköposti: ${email}\n\n${emailContent}`
     });
 
-    console.log('Registration email accepted by SMTP');
+    console.log('Registration email accepted, route:', route);
     return respond(200, { success: true, message: 'Ilmoittautuminen lähetetty onnistuneesti!' });
   } catch (error) {
     // Ei henkilötietoja lokiin, vain virheen tyyppi.
-    console.error('Registration submission failed:', error && (error.code || error.name), (error && error.responseCode) || '');
+    console.error('Registration submission failed:', errorLabel(error));
     return respond(500, { error: 'Virhe ilmoittautumisen lähetyksessä' });
   }
 };

@@ -22,7 +22,7 @@ const eslintConfig = [
     }
   },
   {
-    files: ['optimize-images.js', 'netlify/functions/**/*.js'],
+    files: ['optimize-images.js', 'netlify/**/*.js'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
     },

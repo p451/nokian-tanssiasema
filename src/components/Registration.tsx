@@ -2,11 +2,13 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { registrationSchema, isMinorBirthDate, type RegistrationFormData } from '../utils/formValidation';
 import { useBotTrap } from './useBotTrap';
 import scheduleData from '../data/schedule.json';
+
+const CONTACT_FALLBACK = 'Jos lähetys ei onnistu, ilmoittaudu sähköpostilla: info@nokiantanssiasema.fi';
 
 const Registration = () => {
   const slugify = (value: string) =>
@@ -135,21 +137,7 @@ const Registration = () => {
       const birthDate = watch('birthDate');
       const isMinor = isMinorBirthDate(birthDate);
       
-      if (isMinor) {
-        const emergencyContact = watch('emergencyContact');
-        const emergencyPhone = watch('emergencyPhone');
-        
-        if (!emergencyContact || emergencyContact.length === 0) {
-          // Manually trigger error for emergency contact
-          await trigger(['emergencyContact']);
-          return;
-        }
-        if (!emergencyPhone || emergencyPhone.length === 0) {
-          // Manually trigger error for emergency phone
-          await trigger(['emergencyPhone']);
-          return;
-        }
-      }
+      if (isMinor && !(await trigger(['emergencyContact', 'emergencyPhone']))) return;
       
       // If we get here, validation passed
       setCurrentStep(currentStep + 1);
@@ -223,12 +211,23 @@ const Registration = () => {
         }, 100);
       } else {
         console.error('Registration submission failed:', result);
-        setSubmitError('Virhe ilmoittautumisen lähetyksessä. Yritä uudelleen.');
+        // 4xx: palvelin kertoo, mikä on pielessä. Muuten yleinen ohje.
+        const reason = response.status < 500 && typeof result.error === 'string'
+          ? result.error
+          : 'Virhe ilmoittautumisen lähetyksessä. Yritä uudelleen.';
+        setSubmitError(`${reason} ${CONTACT_FALLBACK}`);
       }
     } catch (error) {
       console.error('Registration submission error:', error);
-      setSubmitError('Virhe ilmoittautumisen lähetyksessä. Tarkista internet-yhteytesi ja yritä uudelleen.');
+      setSubmitError(`Virhe ilmoittautumisen lähetyksessä. Tarkista internet-yhteytesi ja yritä uudelleen. ${CONTACT_FALLBACK}`);
     }
+  };
+
+  // Virhe voi olla aiemmassa vaiheessa, jonka kenttä ei ole näkyvissä: kerrotaan se lähetysnapin vieressä.
+  const onInvalid = (formErrors: FieldErrors<RegistrationFormData>) => {
+    if (formErrors.termsAccepted) return; // näkyy jo valintaruudun alla
+    const message = Object.values(formErrors).find((error) => typeof error?.message === 'string')?.message;
+    setSubmitError(`${message ?? 'Tarkista lomakkeen tiedot.'} ${CONTACT_FALLBACK}`);
   };
 
   // Dance style options for new students
@@ -360,7 +359,7 @@ const Registration = () => {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className={`bg-white rounded-2xl p-4 sm:p-6 lg:p-8 shadow-lg ${MAINTENANCE_MODE ? 'pointer-events-none select-none opacity-40' : ''}`}>
+        <form onSubmit={handleSubmit(onSubmit, onInvalid)} className={`bg-white rounded-2xl p-4 sm:p-6 lg:p-8 shadow-lg ${MAINTENANCE_MODE ? 'pointer-events-none select-none opacity-40' : ''}`}>
           {trapField}
           <AnimatePresence mode="wait">
             {currentStep === 1 && (
@@ -941,7 +940,9 @@ const Registration = () => {
             
             <div className={`${currentStep === 1 ? 'w-full' : 'order-1 sm:order-2 sm:ml-auto'}`}>
               {currentStep < totalSteps ? (
+                // Omat avaimet: muuten React vaihtaa saman napin lähetysnapiksi kesken klikkauksen ja lomake lähtee heti.
                 <button
+                  key="next"
                   type="button"
                   onClick={nextStep}
                   className="btn btn_accent_solid w-full sm:w-auto"
@@ -950,6 +951,7 @@ const Registration = () => {
                 </button>
               ) : (
                 <button
+                  key="submit"
                   type="submit"
                   className="btn btn_primary_solid w-full sm:w-auto"
                 >

@@ -10,6 +10,7 @@ const isAllowedOrigin = (origin) =>
   ALLOWED_ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+--nokiantanssi\.netlify\.app$/.test(origin);
 
 const MAX_BODY_BYTES = 30000;
+const MAX_CLASSES = 100; // reilusti yli lukujärjestyksen tuntien määrän
 const MIN_FILL_MS = 3000;
 const RATE_LIMIT = 5; // lähetystä
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minuutissa
@@ -108,7 +109,7 @@ exports.handler = async (event) => {
     ? `HUOM: Automaattinen tarkistus merkitsi tämän viestin: ${suspicion}.\nViesti voi silti olla aito.\n\n`
     : '';
 
-  const invalid = () => respond(400, { error: 'Puuttuvia tai virheellisiä kenttiä' });
+  const invalid = (error = 'Puuttuvia tai virheellisiä kenttiä.') => respond(400, { error });
 
   const firstName = cleanText(data.firstName, 80, { required: true });
   const lastName = cleanText(data.lastName, 80, { required: true });
@@ -120,24 +121,25 @@ exports.handler = async (event) => {
   const emergencyContact = cleanText(data.emergencyContact, 120);
   const emergencyPhone = cleanText(data.emergencyPhone, 40);
 
+  if (!phone || !looksLikePhone(phone)) return invalid('Tarkista puhelinnumero.');
   if (!firstName || !lastName || !email || !emailPattern.test(email) ||
-      !phone || !looksLikePhone(phone) || !birthDate ||
+      !birthDate ||
       previousExperience === null || medicalConditions === null ||
       emergencyContact === null || emergencyPhone === null || data.termsAccepted !== true) {
     return invalid();
   }
 
-  if (!Array.isArray(data.danceClasses) || data.danceClasses.length === 0 || data.danceClasses.length > 30) {
-    return invalid();
+  if (!Array.isArray(data.danceClasses) || data.danceClasses.length === 0 || data.danceClasses.length > MAX_CLASSES) {
+    return invalid('Tarkista valitut tunnit.');
   }
   const danceClasses = data.danceClasses.map((c) => cleanText(c, 200, { required: true }));
   if (danceClasses.some((c) => !c)) return invalid();
 
   const age = ageFromBirthDate(birthDate);
-  if (age === null) return invalid();
+  if (age === null) return invalid('Tarkista oppilaan syntymäaika.');
   const isMinor = age < 18;
   if (isMinor && (!emergencyContact || !emergencyPhone || !looksLikePhone(emergencyPhone))) {
-    return respond(400, { error: 'Huoltajan tiedot ovat pakollisia alaikäisille' });
+    return respond(400, { error: 'Tarkista huoltajan nimi ja puhelinnumero.' });
   }
 
   const danceClassesText = danceClasses.map((c) => `- ${c}`).join('\n');

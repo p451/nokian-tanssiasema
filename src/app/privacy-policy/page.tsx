@@ -86,6 +86,7 @@ export default function PrivacyPolicy() {
               <li><strong>Oppilastiedot</strong>: Säilytetään asiakassuhteen ajan ja 3 vuotta sen päättymisen jälkeen</li>
               <li><strong>Laskutustiedot</strong>: Säilytetään kirjanpitolain mukaisesti 10 vuotta</li>
               <li><strong>Markkinointisuostumukset</strong>: Säilytetään suostumuksen peruuttamiseen saakka</li>
+              <li><strong>Verkkoilmoittautumisen varmuuskopio</strong>: Ilmoittautumisesta tallennetaan varmuuskopio sivuston palveluntarjoajalle (Netlify). Kopio poistetaan automaattisesti 30 päivän kuluttua.</li>
             </ul>
 
             <h2>6. Henkilötietojen luovutus ja siirto</h2>

@@ -31,5 +31,6 @@ npm run start
 - `public/images` sisältää alkuperäiset kuvalähteet; `public/images/optimized` sisältää sivuston käyttämät esikäsitellyt kuvat.
 - `netlify/functions` sisältää yhteydenotto- ja ilmoittautumislomakkeiden palvelintoiminnot.
 - Lomakeviestit lähtevät info@-postin oman palvelimen kautta, kun ympäristömuuttuja `MAIL_SMTP_PASSWORD` (info@-postilaatikon salasana) on asetettu. Muuten ja virhetilanteissa käytetään Brevoa (`BREVO_SMTP_USER`, `BREVO_SMTP_PASSWORD`).
+- Ilmoittautumisista tallennetaan varmuuskopio Netlify Blobsiin (`netlify/lib/registration-store.js`, säilytys EU:ssa). Ajastettu funktio `ilmoittautumisvarmistus` lähettää tunnin välein lähtemättä jääneet viestit uudelleen, poistaa yli 30 päivää vanhat kopiot ja lähettää aamulla klo 8 jälkeen info@-postiin koosteen edellisen päivän ilmoittautumisista.
 
 Kuvien optimointiskripti on `optimize-images.js`; se lukee kuvalähteet `public/images`-kansiosta ja kirjoittaa tulokset `public/images/optimized`-kansioon.

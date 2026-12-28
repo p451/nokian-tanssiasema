@@ -54,8 +54,8 @@ const deliver = (config, message, timeoutMs) => {
 };
 
 // Palauttaa käytetyn reitin. Heittää virheen vain, jos kumpikaan reitti ei ota viestiä vastaan.
-const sendFormMail = async ({ subject, text }) => {
-  const message = { from: FROM, to: TO, subject, text };
+const sendFormMail = async ({ subject, text, html }) => {
+  const message = { from: FROM, to: TO, subject, text, ...(html ? { html } : {}) };
   const own = ownServer();
   if (own) {
     try {

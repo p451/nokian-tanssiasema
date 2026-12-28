@@ -1,4 +1,5 @@
 const { sendFormMail, errorLabel } = require('../lib/send-mail');
+const { newId, saveCopy } = require('../lib/registration-store');
 
 // Sallitut sivustot, joilta lomakkeen saa lähettää.
 const ALLOWED_ORIGINS = [
@@ -71,6 +72,29 @@ const suspicionReason = (data) => {
   return '';
 };
 
+// Hylätyn lomakkeen tiedot koosteeseen, jotta ilmoittautujaan voidaan ottaa yhteyttä.
+// Tallennetaan vain, jos lähettäjä ei vaikuta botilta ja hänet voi tavoittaa.
+const rejectedRecord = (data, reason) => {
+  const loose = (value, max) =>
+    (typeof value === 'string' ? value.replace(/[\u0000-\u001F\u007F]/g, ' ').trim().slice(0, max) : '');
+  const nimi = `${loose(data.firstName, 80)} ${loose(data.lastName, 80)}`.trim();
+  const puhelin = loose(data.phone, 40);
+  const huoltajanPuhelin = loose(data.emergencyPhone, 40);
+  const sahkoposti = loose(data.email, 254);
+  if (!nimi || !(looksLikePhone(puhelin) || looksLikePhone(huoltajanPuhelin) || emailPattern.test(sahkoposti))) return null;
+  return {
+    aika: new Date().toISOString(),
+    tila: 'hylatty',
+    syy: reason,
+    nimi,
+    puhelin,
+    sahkoposti,
+    huoltaja: loose(data.emergencyContact, 120),
+    huoltajanPuhelin,
+    tunnit: (Array.isArray(data.danceClasses) ? data.danceClasses : []).slice(0, MAX_CLASSES).map((c) => loose(c, 200)).filter(Boolean)
+  };
+};
+
 exports.handler = async (event) => {
   const origin = event.headers.origin || event.headers.Origin || '';
   const headers = {
@@ -109,7 +133,11 @@ exports.handler = async (event) => {
     ? `HUOM: Automaattinen tarkistus merkitsi tämän viestin: ${suspicion}.\nViesti voi silti olla aito.\n\n`
     : '';
 
-  const invalid = (error = 'Puuttuvia tai virheellisiä kenttiä.') => respond(400, { error });
+  const invalid = async (error = 'Puuttuvia tai virheellisiä kenttiä.', reason = 'jokin pakollinen tieto') => {
+    const record = suspicion ? null : rejectedRecord(data, reason);
+    const copySaved = record ? await saveCopy(event, newId(), record) : false;
+    return respond(400, { error, copySaved });
+  };
 
   const firstName = cleanText(data.firstName, 80, { required: true });
   const lastName = cleanText(data.lastName, 80, { required: true });
@@ -121,7 +149,7 @@ exports.handler = async (event) => {
   const emergencyContact = cleanText(data.emergencyContact, 120);
   const emergencyPhone = cleanText(data.emergencyPhone, 40);
 
-  if (!phone || !looksLikePhone(phone)) return invalid('Tarkista puhelinnumero.');
+  if (!phone || !looksLikePhone(phone)) return invalid('Tarkista puhelinnumero.', 'puhelinnumero');
   if (!firstName || !lastName || !email || !emailPattern.test(email) ||
       !birthDate ||
       previousExperience === null || medicalConditions === null ||
@@ -130,16 +158,16 @@ exports.handler = async (event) => {
   }
 
   if (!Array.isArray(data.danceClasses) || data.danceClasses.length === 0 || data.danceClasses.length > MAX_CLASSES) {
-    return invalid('Tarkista valitut tunnit.');
+    return invalid('Tarkista valitut tunnit.', 'tuntien valinta');
   }
   const danceClasses = data.danceClasses.map((c) => cleanText(c, 200, { required: true }));
   if (danceClasses.some((c) => !c)) return invalid();
 
   const age = ageFromBirthDate(birthDate);
-  if (age === null) return invalid('Tarkista oppilaan syntymäaika.');
+  if (age === null) return invalid('Tarkista oppilaan syntymäaika.', 'oppilaan syntymäaika');
   const isMinor = age < 18;
   if (isMinor && (!emergencyContact || !emergencyPhone || !looksLikePhone(emergencyPhone))) {
-    return respond(400, { error: 'Tarkista huoltajan nimi ja puhelinnumero.' });
+    return invalid('Tarkista huoltajan nimi ja puhelinnumero.', 'huoltajan nimi tai puhelinnumero');
   }
 
   const danceClassesText = danceClasses.map((c) => `- ${c}`).join('\n');
@@ -181,17 +209,38 @@ Kuvauslupa: ${data.marketingConsent === true ? 'Kyllä' : 'Ei'}
 Ilmoittautumisaika: ${new Date().toLocaleString('fi-FI', { timeZone: 'Europe/Helsinki' })}
     `;
 
-  try {
-    const route = await sendFormMail({
-      subject: `${flagPrefix}Uusi ilmoittautuminen: ${firstName} ${lastName}`,
-      text: `${flagNote}Lähettäjän sähköposti: ${email}\n\n${emailContent}`
-    });
+  const message = {
+    subject: `${flagPrefix}Uusi ilmoittautuminen: ${firstName} ${lastName}`,
+    text: `${flagNote}Lähettäjän sähköposti: ${email}\n\n${emailContent}`
+  };
+  const id = newId();
+  const record = {
+    aika: new Date().toISOString(),
+    tila: 'lahettamatta',
+    nimi: `${firstName} ${lastName}`,
+    ika: age,
+    puhelin: phone,
+    sahkoposti: email,
+    huoltaja: isMinor ? emergencyContact : '',
+    huoltajanPuhelin: isMinor ? emergencyPhone : '',
+    tunnit: danceClasses,
+    ...(suspicion ? { epailyttava: true } : {})
+  };
 
+  // Kopio tallentuu samalla kun sähköposti lähtee. Kopiossa on koko viesti vain siihen asti, että se on lähtenyt.
+  const copy = saveCopy(event, id, { ...record, viesti: message });
+  let route = '';
+  try {
+    route = await sendFormMail(message);
     console.log('Registration email accepted, route:', route);
-    return respond(200, { success: true, message: 'Ilmoittautuminen lähetetty onnistuneesti!' });
   } catch (error) {
     // Ei henkilötietoja lokiin, vain virheen tyyppi.
-    console.error('Registration submission failed:', errorLabel(error));
-    return respond(500, { error: 'Virhe ilmoittautumisen lähetyksessä' });
+    console.error('Registration email failed:', errorLabel(error));
   }
+  const copySaved = await copy;
+
+  if (route && copySaved) await saveCopy(event, id, { ...record, tila: 'lahetetty' }, 1500);
+  // Jos posti ei toiminut mutta kopio on tallessa, ajastettu funktio lähettää viestin myöhemmin.
+  if (!route && !copySaved) return respond(500, { error: 'Virhe ilmoittautumisen lähetyksessä' });
+  return respond(200, { success: true, message: 'Ilmoittautuminen lähetetty onnistuneesti!', copySaved });
 };

@@ -2,8 +2,9 @@
 
 // Kevyt bottisuoja lomakkeille:
 // 1) Piilotettu "website"-kenttä (honeypot): ihminen ei näe sitä, mutta botit täyttävät sen.
-// 2) Lomakkeen avausaika: palvelin hylkää liian nopeasti (alle 3 s) lähetetyt lomakkeet.
-// Palvelin vastaa näihin "onnistui", jotta botti ei opi kiertämään suojaa.
+// 2) Lomakkeen täyttöaika: palvelin merkitsee liian nopeasti (alle 3 s) lähetetyt lomakkeet.
+//    Aika mitataan performance.now():lla, joten laitteen väärä kellonaika ei vaikuta siihen.
+// Palvelin ei hylkää epäilyttäviä lähetyksiä, vaan lisää viestin otsikkoon merkinnän [Tarkista].
 import { useEffect, useRef } from 'react';
 
 export const useBotTrap = () => {
@@ -11,7 +12,7 @@ export const useBotTrap = () => {
   const startedAtRef = useRef(0);
 
   useEffect(() => {
-    startedAtRef.current = Date.now();
+    startedAtRef.current = performance.now();
   }, []);
 
   const trapField = (
@@ -28,7 +29,7 @@ export const useBotTrap = () => {
 
   const botFields = () => ({
     website: honeypotRef.current?.value ?? '',
-    formStartedAt: startedAtRef.current
+    formElapsedMs: Math.round(performance.now() - startedAtRef.current)
   });
 
   return { trapField, botFields };

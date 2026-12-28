@@ -56,6 +56,20 @@ const ageFromBirthDate = (value) => {
   return age;
 };
 
+// Bottisuoja: palauttaa syyn, jos lähetys näyttää epäilyttävältä, muuten tyhjän merkkijonon.
+// Epäilyttävääkään lähetystä ei hylätä, vaan se merkitään: oikea viesti ei saa kadota hiljaa.
+const suspicionReason = (data) => {
+  if (typeof data.website === 'string' && data.website.trim() !== '') return 'piilokenttä oli täytetty';
+  // Uusi lomake lähettää täyttöajan. Vanha, välimuistissa oleva sivu lähettää vain avausajan tai ei kumpaakaan.
+  const startedAt = Number(data.formStartedAt);
+  const elapsed = Number.isFinite(data.formElapsedMs)
+    ? data.formElapsedMs
+    : (startedAt > 0 ? Date.now() - startedAt : NaN);
+  if (!Number.isFinite(elapsed)) return 'lomakkeen täyttöaika puuttui';
+  if (elapsed < MIN_FILL_MS) return 'lomake lähetettiin epätavallisen nopeasti';
+  return '';
+};
+
 exports.handler = async (event) => {
   const origin = event.headers.origin || event.headers.Origin || '';
   const headers = {
@@ -66,7 +80,6 @@ exports.handler = async (event) => {
     'Content-Type': 'application/json'
   };
   const respond = (statusCode, body) => ({ statusCode, headers, body: JSON.stringify(body) });
-  const fakeSuccess = () => respond(200, { success: true, message: 'Ilmoittautuminen lähetetty onnistuneesti!' });
 
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers, body: '' };
   if (event.httpMethod !== 'POST') return respond(405, { error: 'Method not allowed' });
@@ -88,12 +101,12 @@ exports.handler = async (event) => {
   }
   if (!data || typeof data !== 'object' || Array.isArray(data)) return respond(400, { error: 'Virheellinen pyyntö' });
 
-  // Bottisuoja: täytetty piilokenttä tai liian nopea lähetys -> näennäinen onnistuminen, ei sähköpostia.
-  const startedAt = Number(data.formStartedAt);
-  if ((typeof data.website === 'string' && data.website.trim() !== '') ||
-      !Number.isFinite(startedAt) || startedAt <= 0 || Date.now() - startedAt < MIN_FILL_MS) {
-    return fakeSuccess();
-  }
+  const suspicion = suspicionReason(data);
+  if (suspicion) console.warn('Registration flagged:', suspicion);
+  const flagPrefix = suspicion ? '[Tarkista] ' : '';
+  const flagNote = suspicion
+    ? `HUOM: Automaattinen tarkistus merkitsi tämän viestin: ${suspicion}.\nViesti voi silti olla aito.\n\n`
+    : '';
 
   const invalid = () => respond(400, { error: 'Puuttuvia tai virheellisiä kenttiä' });
 
@@ -181,14 +194,15 @@ Ilmoittautumisaika: ${new Date().toLocaleString('fi-FI', { timeZone: 'Europe/Hel
     await transporter.sendMail({
       from: '"Nokian Tanssiasema" <info@nokiantanssiasema.fi>',
       to: 'info@nokiantanssiasema.fi',
-      subject: `Uusi ilmoittautuminen: ${firstName} ${lastName}`,
-      text: `Lähettäjän sähköposti: ${email}\n\n${emailContent}`
+      subject: `${flagPrefix}Uusi ilmoittautuminen: ${firstName} ${lastName}`,
+      text: `${flagNote}Lähettäjän sähköposti: ${email}\n\n${emailContent}`
     });
 
+    console.log('Registration email accepted by SMTP');
     return respond(200, { success: true, message: 'Ilmoittautuminen lähetetty onnistuneesti!' });
   } catch (error) {
     // Ei henkilötietoja lokiin, vain virheen tyyppi.
-    console.error('Registration submission failed:', error && (error.code || error.name));
+    console.error('Registration submission failed:', error && (error.code || error.name), (error && error.responseCode) || '');
     return respond(500, { error: 'Virhe ilmoittautumisen lähetyksessä' });
   }
 };

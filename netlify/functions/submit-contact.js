@@ -1,4 +1,4 @@
-const nodemailer = require('nodemailer');
+const { sendFormMail, errorLabel } = require('../lib/send-mail');
 
 // Sallitut sivustot, joilta lomakkeen saa lähettää.
 const ALLOWED_ORIGINS = [
@@ -103,17 +103,6 @@ exports.handler = async (event) => {
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      host: 'smtp-relay.brevo.com',
-      port: 587,
-      secure: false,
-      requireTLS: true,
-      auth: {
-        user: process.env.BREVO_SMTP_USER,
-        pass: process.env.BREVO_SMTP_PASSWORD
-      }
-    });
-
     const emailContent = `
 UUSI YHTEYDENOTTO - Nokian Tanssiasema
 
@@ -130,18 +119,16 @@ ${message}
 Lähetetty: ${new Date().toLocaleString('fi-FI', { timeZone: 'Europe/Helsinki' })}
     `;
 
-    await transporter.sendMail({
-      from: '"Nokian Tanssiasema" <info@nokiantanssiasema.fi>',
-      to: 'info@nokiantanssiasema.fi',
+    const route = await sendFormMail({
       subject: `${flagPrefix}Yhteydenotto: ${subject}`,
       text: `${flagNote}Lähettäjän sähköposti: ${email}\n\n${emailContent}`
     });
 
-    console.log('Contact email accepted by SMTP');
+    console.log('Contact email accepted, route:', route);
     return respond(200, { success: true, message: 'Viesti lähetetty onnistuneesti!' });
   } catch (error) {
     // Ei henkilötietoja lokiin, vain virheen tyyppi.
-    console.error('Contact submission failed:', error && (error.code || error.name), (error && error.responseCode) || '');
+    console.error('Contact submission failed:', errorLabel(error));
     return respond(500, { error: 'Virhe viestin lähetyksessä' });
   }
 };
